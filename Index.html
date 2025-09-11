@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sunil Seedarla | Senior QA Engineer Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  :root {
+    --primary: #2f855a;
+    --primary-light: #68d391;
+    --secondary: #63b3ed;
+    --accent: #f6ad55;
+    --accent-pink: #fbb6ce;
+    --dark: #2d3748;
+    --light: #f7fafc;
+    --gray: #718096;
+    --white: #ffffff;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s ease;
+  }
+  
+  * { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+  }
+  
+  body { 
+    font-family: 'Montserrat', sans-serif; 
+    background: var(--light); 
+    color: var(--dark);
+    line-height: 1.6;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* Navigation */
+  .navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: var(--shadow);
+    z-index: 1000;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: var(--transition);
+  }
+  
+  .navbar.scrolled {
+    padding: 0.7rem 2rem;
+  }
+  
+  .nav-logo {
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--primary);
+  }
+  
+  .nav-links {
+    display: flex;
+    list-style: none;
+  }
+  
+  .nav-links li {
+    margin-left: 2rem;
+  }
+  
+  .nav-links a {
+    text-decoration: none;
+    color: var(--dark);
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: var(--transition);
+  }
+  
+  .nav-links a:hover {
+    color: var(--primary);
+  }
+  
+  .mobile-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--dark);
+  }
+
+  /* Floating background circles */
+  .circle { 
+    position: absolute; 
+    border-radius: 50%; 
+    opacity: 0.1; 
+    animation: float 20s linear infinite; 
+    z-index: -1; 
+    filter: blur(10px);
+  }
+  
+  .circle1 { 
+    width: 120px; 
+    height: 120px; 
+    background: var(--primary-light); 
+    top: 10%; 
+    left: 5%; 
+    animation-duration: 25s; 
+  }
+  
+  .circle2 { 
+    width: 200px; 
+    height: 200px; 
+    background: var(--secondary); 
+    top: 30%; 
+    left: 70%; 
+    animation-duration: 30s; 
+  }
+  
+  .circle3 { 
+    width: 80px; 
+    height: 80px; 
+    background: var(--accent); 
+    top: 50%; 
+    left: 25%; 
+    animation-duration: 20s; 
+  }
+  
+  .circle4 { 
+    width: 150px; 
+    height: 150px; 
+    background: var(--accent-pink); 
+    top: 70%; 
+    left: 50%; 
+    animation-duration: 35s; 
+  }
+
+  @keyframes float { 
+    0% { transform: translateY(0px) rotate(0deg); } 
+    50% { transform: translateY(-50px) rotate(180deg); } 
+    100% { transform: translateY(0px) rotate(360deg); } 
+  }
+
+  /* Hero Section */
+  .hero {
+    background: linear-gradient(135deg, #a8edea, #fed6e3);
+    color: var(--dark);
+    text-align: center;
+    padding: 8rem 2rem 6rem 2rem;
+    border-bottom-left-radius: 50% 10%;
+    border-bottom-right-radius: 50% 10%;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+    position: relative;
+    z-index: 1;
+    margin-top: 60px;
+  }
+  
+  .hero-content {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  
+  .hero h1 { 
+    font-size: 3.5rem; 
+    margin-bottom: 1rem; 
+    line-height: 1.2;
+  }
+  
+  .hero-tagline {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--dark);
+    font-weight: 500;
+  }
+  
+  .hero p { 
+    font-size: 1.2rem; 
+    margin-bottom: 2rem;
+  }
+  
+  .hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.8rem 1.8rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--transition);
+    border: 2px solid transparent;
+  }
+  
+  .btn-primary {
+    background: var(--primary);
+    color: var(--white);
+  }
+  
+  .btn-primary:hover {
+    background: transparent;
+    color: var(--primary);
+    border-color: var(--primary);
+    transform: translateY(-3px);
+  }
+  
+  .btn-outline {
+    background: transparent;
+    color: var(--primary);
+    border-color: var(--primary);
+  }
+  
+  .btn-outline:hover {
+    background: var(--primary);
+    color: var(--white);
+    transform: translateY(-3px);
+  }
+  
+  .btn i {
+    margin-right: 0.5rem;
+  }
+
+  /* Highlights Section */
+  .highlights { 
+    display: flex; 
+    justify-content: center; 
+    flex-wrap: wrap; 
+    gap: 1.5rem; 
+    margin: -2rem auto 4rem auto; 
+    max-width: 1200px;
+    opacity: 0; 
+    transform: translateY(30px); 
+    transition: all 1s ease; 
+  }
+  
+  .highlight-card {
+    background: var(--white); 
+    flex: 1 1 220px; 
+    padding: 2rem; 
+    border-radius: 12px;
+    text-align: center; 
+    font-weight: 600; 
+    color: var(--dark); 
+    box-shadow: var(--shadow); 
+    cursor: default;
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .highlight-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: var(--primary);
+  }
+  
+  .highlight-card:hover { 
+    transform: translateY(-10px); 
+    box-shadow: 0 12px 25px rgba(0,0,0,0.15); 
+  }
+
+  /* Main Content Sections */
+  .section {
+    padding: 4rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .section-title {
+    text-align: center;
+    margin-bottom: 3rem;
+    position: relative;
+  }
+  
+  .section-title h2 {
+    font-size: 2.5rem;
+    color: var(--primary);
+    display: inline-block;
+    margin-bottom: 1rem;
+  }
+  
+  .section-title::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    background: var(--primary-light);
+    margin: 0 auto;
+    border-radius: 2px;
+  }
+
+  /* Skills Section */
+  .skills-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  
+  .skill-category {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+  }
+  
+  .skill-category:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  }
+  
+  .skill-category h3 {
+    color: var(--primary);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--primary-light);
+  }
+  
+  .skill-list {
+    list-style: none;
+  }
+  
+  .skill-list li {
+    padding: 0.7rem 0;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    align-items: center;
+  }
+  
+  .skill-list li:last-child {
+    border-bottom: none;
+  }
+  
+  .skill-list li i {
+    color: var(--primary);
+    margin-right: 0.7rem;
+    font-size: 0.9rem;
+  }
+
+  /* Experience Section */
+  .timeline {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  
+  .timeline::after {
+    content: '';
+    position: absolute;
+    width: 4px;
+    background: var(--primary-light);
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    margin-left: -2px;
+  }
+  
+  .timeline-item {
+    padding: 10px 40px;
+    position: relative;
+    width: 50%;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 1s ease;
+  }
+  
+  .timeline-item.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  .timeline-item:nth-child(odd) {
+    left: 0;
+  }
+  
+  .timeline-item:nth-child(even) {
+    left: 50%;
+  }
+  
+  .timeline-item::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: var(--white);
+    border: 4px solid var(--primary);
+    border-radius: 50%;
+    top: 20px;
+    z-index: 1;
+  }
+  
+  .timeline-item:nth-child(odd)::after {
+    right: -12px;
+  }
+  
+  .timeline-item:nth-child(even)::after {
+    left: -12px;
+  }
+  
+  .timeline-content {
+    padding: 1.5rem;
+    background: var(--white);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+  }
+  
+  .timeline-content:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  }
+  
+  .timeline-content h3 {
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+  }
+  
+  .timeline-date {
+    display: block;
+    color: var(--gray);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    font-weight: 500;
+  }
+  
+  .timeline-content ul {
+    list-style: none;
+  }
+  
+  .timeline-content li {
+    margin-bottom: 0.5rem;
+    position: relative;
+    padding-left: 1.5rem;
+  }
+  
+  .timeline-content li::before {
+    content: '▹';
+    position: absolute;
+    left: 0;
+    color: var(--primary);
+  }
+
+  /* About Section */
+  .about-content {
+    background: var(--white);
+    padding: 3rem;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 1s ease;
+  }
+  
+  .about-content.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  .about-text {
+    margin-bottom: 1rem;
+  }
+
+  /* Contact Section */
+  .contact-section {
+    background: linear-gradient(135deg, #a8edea, #fed6e3);
+    padding: 4rem 2rem;
+    border-top-left-radius: 50% 10%;
+    border-top-right-radius: 50% 10%;
+  }
+  
+  .contact-container {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+  }
+  
+  .contact-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.8rem 1.5rem;
+    background: var(--white);
+    color: var(--primary);
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--transition);
+    box-shadow: var(--shadow);
+  }
+  
+  .contact-link:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+  }
+  
+  .contact-link i {
+    margin-right: 0.5rem;
+    font-size: 1.2rem;
+  }
+
+  /* Footer */
+  footer { 
+    background: var(--dark); 
+    color: var(--light); 
+    text-align: center; 
+    padding: 2rem; 
+  }
+  
+  footer a { 
+    color: var(--primary-light); 
+    text-decoration: none; 
+    font-weight: bold; 
+    transition: var(--transition);
+  }
+  
+  footer a:hover { 
+    color: var(--white);
+    text-decoration: underline; 
+  }
+
+  /* Responsive Design */
+  @media (max-width: 900px) {
+    .navbar {
+      padding: 1rem;
+    }
+    
+    .nav-links {
+      position: fixed;
+      top: 70px;
+      right: -100%;
+      background: var(--white);
+      width: 80%;
+      height: calc(100vh - 70px);
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 2rem;
+      transition: var(--transition);
+      box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+    }
+    
+    .nav-links.active {
+      right: 0;
+    }
+    
+    .nav-links li {
+      margin: 1.5rem 0;
+    }
+    
+    .mobile-menu-btn {
+      display: block;
+    }
+    
+    .hero h1 {
+      font-size: 2.5rem;
+    }
+    
+    .hero-tagline {
+      font-size: 1.2rem;
+    }
+    
+    .timeline::after {
+      left: 31px;
+    }
+    
+    .timeline-item {
+      width: 100%;
+      padding-left: 70px;
+      padding-right: 25px;
+    }
+    
+    .timeline-item:nth-child(even) {
+      left: 0;
+    }
+    
+    .timeline-item::after {
+      left: 20px;
+    }
+    
+    .timeline-item:nth-child(odd)::after {
+      right: auto;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .hero {
+      padding: 6rem 1.5rem 4rem 1.5rem;
+    }
+    
+    .hero h1 {
+      font-size: 2rem;
+    }
+    
+    .section {
+      padding: 3rem 1rem;
+    }
+    
+    .section-title h2 {
+      font-size: 2rem;
+    }
+    
+    .about-content {
+      padding: 1.5rem;
+    }
+    
+    .btn {
+      padding: 0.7rem 1.5rem;
+      font-size: 0.9rem;
+    }
+  }
+
+  .show { 
+    opacity: 1 !important; 
+    transform: translateY(0px) !important; 
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating Circles -->
+<div class="circle circle1"></div>
+<div class="circle circle2"></div>
+<div class="circle circle3"></div>
+<div class="circle circle4"></div>
+
+<!-- Navigation -->
+<nav class="navbar">
+  <!-- <div class="nav-logo">Sunil Seedarla</div> -->
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="mobile-menu-btn">
+    <i class="fas fa-bars"></i>
+  </button>
+</nav>
+
+<!-- Hero Section -->
+<section id="home" class="hero">
+  <div class="hero-content">
+    <h1>Sunil Seedarla | Senior QA Engineer</h1>
+    <div class="hero-tagline">Quality Assurance Specialist</div>
+    <p>QA Engineer with 6+ years of experience in testing web, mobile, and ERP applications. I focus on manual and automation testing, functional validation, analytics verification, and supporting smooth product rollouts.</p>
+    <div class="hero-buttons">
+      <a class="btn btn-primary" href="https://github.com/sseedarla/about/blob/main/SunilSeedarlaResume.pdf" download="SunilSeedarlaResume.pdf">
+        <i class="fas fa-download"></i>Download Resume
+      </a>
+      <a class="btn btn-outline" href="#contact">
+        <i class="fas fa-envelope"></i>Contact Me
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Highlights Section -->
+<div class="highlights">
+  <div class="highlight-card">
+    <div class="highlight-icon">
+      <i class="fas fa-calendar-alt"></i>
+    </div>
+    <div>12+ Years Experience</div>
+  </div>
+  <div class="highlight-card">
+    <div class="highlight-icon">
+      <i class="fas fa-mobile-alt"></i>
+    </div>
+    <div>Mobile & Web QA</div>
+  </div>
+  <div class="highlight-card">
+    <div class="highlight-icon">
+      <i class="fas fa-database"></i>
+    </div>
+    <div>ERP & Healthcare</div>
+  </div>
+  <div class="highlight-card">
+    <div class="highlight-icon">
+      <i class="fas fa-code-branch"></i>
+    </div>
+    <div>DevOps Enthusiast</div>
+  </div>
+</div>
+
+<!-- Skills Section -->
+<section id="skills" class="section">
+  <div class="section-title">
+    <h2>Core Skills</h2>
+  </div>
+  
+  <div class="skills-container">
+    <div class="skill-category">
+      <h3>Testing Expertise</h3>
+      <ul class="skill-list">
+        <li><i class="fas fa-check"></i>Manual Testing (Web, Mobile, ERP)</li>
+        <li><i class="fas fa-check"></i>Regression, Sanity & Smoke Testing</li>
+        <li><i class="fas fa-check"></i>Mobile Testing: iOS & Android</li>
+        <li><i class="fas fa-check"></i>A/B Testing & Experiment Validation</li>
+      </ul>
+    </div>
+    
+    <div class="skill-category">
+      <h3>Automation & Tools</h3>
+      <ul class="skill-list">
+        <li><i class="fas fa-check"></i>Automation: Appium & Selenium</li>
+        <li><i class="fas fa-check"></i>API Testing: Postman & REST</li>
+        <li><i class="fas fa-check"></i>Performance Testing: JMeter</li>
+        <li><i class="fas fa-check"></i>Network Debugging: Charles Proxy</li>
+      </ul>
+    </div>
+    
+    <div class="skill-category">
+      <h3>Analytics & Platforms</h3>
+      <ul class="skill-list">
+        <li><i class="fas fa-check"></i>Event & Analytics Validation: Amplitude, Satsig</li>
+        <li><i class="fas fa-check"></i>Feature Flag Testing: LaunchDarkly</li>
+        <li><i class="fas fa-check"></i>Engagement Testing: Braze</li>
+        <li><i class="fas fa-check"></i>Defect Tracking: JIRA & Confluence</li>
+      </ul>
+    </div>
+    
+    <div class="skill-category">
+      <h3>Process & Methodology</h3>
+      <ul class="skill-list">
+        <li><i class="fas fa-check"></i>CI/CD: Jenkins, GitHub Actions, BrowserStack</li>
+        <li><i class="fas fa-check"></i>Agile/Scrum Practices</li>
+        <li><i class="fas fa-check"></i>Scrum Master Experience</li>
+        <li><i class="fas fa-check"></i>DevOps Practices</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Experience Section -->
+<section id="experience" class="section">
+  <div class="section-title">
+    <h2>Professional Experience</h2>
+  </div>
+  
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-content">
+        <h3>Life360 – Test Engineer</h3>
+        <span class="timeline-date">May 2022 – Present | Remote/Onsite</span>
+        <ul>
+          <li>Built and maintained Appium automation scripts for mobile apps.</li>
+          <li>Validated purchases & subscriptions using Apple Sandbox and Google Play Store.</li>
+          <li>Tested real-time location, alerts, messaging, and premium features.</li>
+          <li>Verified analytics data in Amplitude and Satsig; debugged APIs with Charles Proxy.</li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="timeline-item">
+      <div class="timeline-content">
+        <h3>TechO2 – Test Engineer / Scrum Master</h3>
+        <span class="timeline-date">June 2019 – April 2022 | Hyderabad, India</span>
+        <ul>
+          <li>Performed manual testing for LMS workflows including courses, payments, notifications.</li>
+          <li>Developed Selenium automation for regression testing.</li>
+          <li>Conducted cross-browser/device testing to ensure consistent user experience.</li>
+          <li>Facilitated Agile ceremonies as Scrum Master.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="section">
+  <div class="section-title">
+    <h2>About Me</h2>
+  </div>
+  
+  <div class="about-content">
+    <div class="about-text">
+      <p>Hi, I am Sunil, based in Hyderabad, with over 12 years of professional experience. I started my career in ERP healthcare applications and later transitioned into QA, focusing on mobile and web application testing. Over the past 6 years, I have developed strong expertise in both manual and automation testing.</p>
+    </div>
+    
+    <div class="about-text">
+      <p>Alongside QA, I have a strong interest in DevOps and have been learning it actively for the past five months. Exploring new technologies excites me, and I enjoy understanding how they work, their use cases, and applying them in real-world scenarios. I am committed to continuous learning and expanding my expertise while delivering high-quality software.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="contact-section">
+  <div class="contact-container">
+    <h2>Get In Touch</h2>
+    <p>Feel free to reach out for collaborations or just a friendly hello</p>
+    
+    <div class="contact-links">
+      <a href="mailto:sunilseedarla@gmail.com" class="contact-link">
+        <i class="fas fa-envelope"></i>Email
+      </a>
+      <a href="https://www.linkedin.com/in/sunilseedarla/" class="contact-link">
+        <i class="fab fa-linkedin"></i>LinkedIn
+      </a>
+      <a href="https://github.com/sseedarla/about/blob/main/README.md" class="contact-link">
+        <i class="fab fa-github"></i>GitHub
+      </a>
+      <a href="#" class="contact-link">
+        <i class="fab fa-twitter"></i>Twitter
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>© 2025 Sunil Seedarla | Senior QA Engineer | <a href="mailto:sunilseedarla@gmail.com">Contact Me</a></p>
+</footer>
+
+<script>
+  // Navigation functionality
+  const navbar = document.querySelector('.navbar');
+  const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+  const navLinks = document.querySelector('.nav-links');
+  
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 100) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+  });
+  
+  mobileMenuBtn.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+  });
+  
+  // Close mobile menu when clicking on a link
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('active');
+    });
+  });
+  
+  // Scroll animation for elements
+  const scrollElements = document.querySelectorAll('.highlights, .about-content, .timeline-item');
+  
+  const elementInView = (el, dividend = 1) => {
+    const elementTop = el.getBoundingClientRect().top;
+    return (
+      elementTop <= (window.innerHeight || document.documentElement.clientHeight) / dividend
+    );
+  };
+  
+  const displayScrollElement = (element) => {
+    element.classList.add('show');
+  };
+  
+  const handleScrollAnimation = () => {
+    scrollElements.forEach((el) => {
+      if (elementInView(el, 1.25)) {
+        displayScrollElement(el);
+      }
+    });
+  };
+  
+  window.addEventListener('scroll', handleScrollAnimation);
+  window.addEventListener('load', handleScrollAnimation);
+  
+  // Smooth scrolling for navigation links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      
+      const targetId = this.getAttribute('href');
+      if (targetId === '#') return;
+      
+      const targetElement = document.querySelector(targetId);
+      if (targetElement) {
+        window.scrollTo({
+          top: targetElement.offsetTop - 80,
+          behavior: 'smooth'
+        });
+      }
+    });
+  });
+  
+  // Mouse movement for floating circles
+  const circles = document.querySelectorAll('.circle');
+  document.addEventListener('mousemove', (e) => {
+    const x = e.clientX / window.innerWidth;
+    const y = e.clientY / window.innerHeight;
+    circles.forEach((circle, index) => {
+      const offset = (index + 1) * 10;
+      circle.style.transform = `translate(${x * offset}px, ${y * offset}px) rotate(${x * offset * 2}deg)`;
+    });
+  });
+</script>
+
+</body>
+</html>
