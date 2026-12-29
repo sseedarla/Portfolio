@@ -1024,6 +1024,365 @@
       transform: translateY(0);
     }
 
+    /* 1->2: SDLC x STLC Pipeline */
+    .pipeline-shell {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .stlc-track {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      position: relative;
+      margin: 22px 0;
+    }
+
+    .stlc-track::before {
+      content: '';
+      position: absolute;
+      top: 26px;
+      left: 6%;
+      right: 6%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--indigo), var(--primary), var(--accent));
+      opacity: 0.35;
+      z-index: 0;
+    }
+
+    .stlc-node {
+      position: relative;
+      z-index: 1;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .stlc-mini-list {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .stlc-mini-list div {
+      margin-bottom: 3px;
+    }
+
+    .stlc-mini-list strong {
+      color: var(--text);
+    }
+
+    .manager-note {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      border: 1px solid var(--border-strong);
+      font-size: 0.84rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .manager-note i {
+      color: var(--primary);
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .stlc-node:hover,
+    .stlc-node.active {
+      border-color: var(--primary);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(56, 189, 248, 0.16);
+    }
+
+    .stlc-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 8px;
+    }
+
+    .stlc-node.active .stlc-dot {
+      background: var(--primary);
+      color: #090d16;
+    }
+
+    .stlc-node h4 {
+      font-size: 0.88rem;
+      margin-bottom: 3px;
+    }
+
+    .stlc-node span {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .stlc-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      background: rgba(2, 6, 23, 0.45);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    [data-theme="light"] .stlc-detail-grid {
+      background: #f8fafc;
+    }
+
+    .stlc-col h5 {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+
+    .stlc-col p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* 2->3: CI/CD Architecture Tree */
+    .arch-tree {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+      margin: 22px 0 18px;
+      position: relative;
+    }
+
+    .arch-node {
+      flex: 1 1 0;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 12px 14px;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: var(--transition);
+    }
+
+    .arch-node:hover,
+    .arch-node.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(56, 189, 248, 0.14);
+    }
+
+    .arch-node.success {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .arch-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      font-size: 0.95rem;
+      opacity: 0.65;
+      flex-shrink: 0;
+    }
+
+    .arch-phase-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .arch-node.active .arch-phase-pill {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .arch-node.success .arch-phase-pill {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .arch-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .logo-ide { background: rgba(0, 122, 204, 0.16); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); }
+    .logo-gh { background: rgba(148, 163, 184, 0.14); color: var(--text); border: 1px solid var(--border); }
+    .logo-jenkins { background: rgba(211, 56, 51, 0.16); color: #f87171; border: 1px solid rgba(248, 113, 113, 0.3); }
+    .logo-sauce { background: rgba(61, 220, 132, 0.14); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.3); }
+    .logo-report { background: rgba(16, 185, 129, 0.16); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.35); }
+
+    .arch-node strong {
+      display: block;
+      font-size: 0.86rem;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .arch-node span {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .arch-io {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--primary);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 6px;
+      width: 100%;
+    }
+
+    @media (max-width: 980px) {
+      .arch-tree {
+        flex-direction: column;
+      }
+      .arch-arrow {
+        transform: rotate(90deg);
+        padding: 2px 0;
+      }
+    }
+
+    .arch-inspector {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+    }
+
+    .arch-box {
+      background: rgba(2, 6, 23, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      line-height: 1.65;
+      color: #cbd5e1;
+    }
+
+    [data-theme="light"] .arch-box {
+      background: #0f172a;
+      color: #e2e8f0;
+    }
+
+    .pass-fail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .pf-stat {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .pf-stat strong {
+      display: block;
+      font-size: 1.15rem;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    .pf-stat span {
+      font-size: 0.72rem;
+      color: #94a3b8;
+    }
+
+    /* 3->4: E2E Quality Playbook */
+    .playbook-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .play-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      transition: var(--transition);
+    }
+
+    .play-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-4px);
+    }
+
+    .play-step {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .play-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .play-card p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 980px) {
+      .stlc-track,
+      .stlc-detail-grid,
+      .arch-inspector,
+      .playbook-grid {
+        grid-template-columns: 1fr;
+      }
+      .stlc-track::before {
+        display: none;
+      }
+    }
+
     @media (max-width: 980px) {
       .evolution-bar::before {
         display: none;
@@ -1456,7 +1815,7 @@
           <a href="#cases" class="btn btn-primary">
             <i class="fas fa-layer-group"></i> View Impact &amp; Case Studies
           </a>
-          <a href="https://github.com/sseedarla/about/blob/main/SunilSeedarlaResume.pdf" target="_blank" rel="noopener" class="btn btn-secondary">
+          <a href="./SunilSeedarlaResume.pdf" download="SunilSeedarlaResume.pdf" class="btn btn-secondary">
             <i class="fas fa-file-arrow-down"></i> Download Resume
           </a>
           <a href="#contact" class="btn btn-secondary">
@@ -1471,7 +1830,7 @@
           </div>
           <div class="metric-item">
             <strong>EHR / ERP</strong>
-            <span>Aprima, Athena &amp; HealthFusion</span>
+            <span>US Healthcare Platforms &amp; APIs</span>
           </div>
           <div class="metric-item">
             <strong>14+</strong>
@@ -1520,7 +1879,7 @@
           </div>
           <div class="console-log" id="jenkinsLog">
             <div>[Jenkins] #418 Suite: Life360 + Vida Health</div>
-            <div>[SauceLabs] 14 real iOS &amp; Android devices ready</div>
+            <div>[Devices] 14+ real iOS &amp; Android devices verified</div>
             <div style="color:#34d399;">[PASS] 142/142 scenarios • 0 blockers • Bug #204 verified</div>
           </div>
         </div>
@@ -1577,14 +1936,14 @@
           <div class="mig-flow">
             <div class="mig-node">
               <strong>Legacy Office</strong>
-              <div style="color:var(--text-muted); font-size:0.72rem;">Aprima / Old EHR</div>
+              <div style="color:var(--text-muted); font-size:0.72rem;">Legacy EHR / DB</div>
             </div>
             <div class="mig-pipe">
               <span class="mig-dot"></span><span class="mig-dot"></span><span class="mig-dot"></span>
             </div>
             <div class="mig-node">
               <strong>New Platform</strong>
-              <div style="color:var(--text-muted); font-size:0.72rem;">Athena / HealthFusion</div>
+              <div style="color:var(--text-muted); font-size:0.72rem;">Cloud EHR / ERP</div>
             </div>
           </div>
           <div class="console-log" id="migLog">
@@ -1620,6 +1979,98 @@
     </div>
   </header>
 
+  <!-- 1 -> 2: How Testing Is Done (SDLC x STLC + AI) -->
+  <section id="stlc-flow">
+    <div class="container">
+      <div class="pipeline-shell">
+        <div class="slide-head" style="margin-bottom: 8px;">
+          <div>
+            <span class="section-kicker">How Testing Works</span>
+            <h2 style="font-size: clamp(1.5rem, 2.6vw, 2.05rem);">SDLC &times; STLC Parallel Flow + AI Acceleration</h2>
+          </div>
+          <button class="sim-btn" id="animateStlcBtn">▶ Animate STLC</button>
+        </div>
+        <p style="color: var(--text-muted); font-size: 0.94rem;">How Quality Assurance runs in parallel with Engineering at every step—preventing defects early instead of just finding them before release. Click any stage to inspect details.</p>
+
+        <div class="stlc-track" id="stlcTrack">
+          <div class="stlc-node active" data-stage="0">
+            <div class="stlc-dot">1</div>
+            <h4 style="text-align:center;">Requirements</h4>
+            <span style="display:block; text-align:center;">Shift-Left Review</span>
+            <div class="stlc-mini-list">
+              <div><strong>SDLC:</strong> PRDs &amp; Stories</div>
+              <div><strong>STLC:</strong> Edge-case review</div>
+              <div><strong>AI:</strong> Gap detection</div>
+            </div>
+          </div>
+          <div class="stlc-node" data-stage="1">
+            <div class="stlc-dot">2</div>
+            <h4 style="text-align:center;">Test Planning</h4>
+            <span style="display:block; text-align:center;">Scope &amp; Risk Matrix</span>
+            <div class="stlc-mini-list">
+              <div><strong>SDLC:</strong> Sprint &amp; API spec</div>
+              <div><strong>STLC:</strong> 14+ Device Matrix</div>
+              <div><strong>AI:</strong> Risk prioritization</div>
+            </div>
+          </div>
+          <div class="stlc-node" data-stage="2">
+            <div class="stlc-dot">3</div>
+            <h4 style="text-align:center;">Case &amp; Script Design</h4>
+            <span style="display:block; text-align:center;">Manual + Automation</span>
+            <div class="stlc-mini-list">
+              <div><strong>SDLC:</strong> Feature Coding</div>
+              <div><strong>STLC:</strong> BVA &amp; Scripts</div>
+              <div><strong>AI:</strong> Playwright drafts</div>
+            </div>
+          </div>
+          <div class="stlc-node" data-stage="3">
+            <div class="stlc-dot">4</div>
+            <h4 style="text-align:center;">Execution &amp; Debug</h4>
+            <span style="display:block; text-align:center;">Devices, API &amp; Logs</span>
+            <div class="stlc-mini-list">
+              <div><strong>SDLC:</strong> Staging Builds</div>
+              <div><strong>STLC:</strong> API, Proxy &amp; CI</div>
+              <div><strong>AI:</strong> Log root-cause</div>
+            </div>
+          </div>
+          <div class="stlc-node" data-stage="4">
+            <div class="stlc-dot">5</div>
+            <h4 style="text-align:center;">Release &amp; Telemetry</h4>
+            <span style="display:block; text-align:center;">Flags &amp; Sign-Off</span>
+            <div class="stlc-mini-list">
+              <div><strong>SDLC:</strong> Prod Rollout</div>
+              <div><strong>STLC:</strong> Flags &amp; Go/No-Go</div>
+              <div><strong>AI:</strong> Anomaly checks</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stlc-detail-grid" id="stlcDetail">
+          <div class="stlc-col">
+            <h5 style="color: var(--primary);">SDLC Phase (Engineering)</h5>
+            <p id="sdlcText">Product &amp; Engineering define PRDs, user stories, and acceptance criteria for mobile, web, or EHR features.</p>
+          </div>
+          <div class="stlc-col">
+            <h5 style="color: var(--cyan);">STLC QA Involvement (Quality)</h5>
+            <p id="stlcText">Question requirements early, identify edge cases (permissions, billing, offline states), and map entry/exit criteria.</p>
+          </div>
+          <div class="stlc-col">
+            <h5 style="color: var(--accent);">How AI Accelerates Delivery</h5>
+            <p id="aiStlcText">Prompt-driven requirement analysis surfaces hidden boundary conditions and generates structured test matrices in minutes.</p>
+          </div>
+          <div style="grid-column: 1 / -1; padding-top: 10px; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--text-muted);" class="mono" id="stlcDeliverables">
+            Deliverables: Edge-Case Matrix, Entry/Exit Criteria &bull; Tools: Jira, Confluence, AI Prompt Templates
+          </div>
+        </div>
+
+        <div class="manager-note">
+          <i class="fas fa-lightbulb"></i>
+          <div><strong>Why This Matters for Engineering &amp; QA Managers:</strong> By embedding STLC at Stage 1 (Requirements) rather than waiting until Stage 4 (Execution), critical business logic, healthcare billing, and mobile edge cases are caught before code is written—cutting rework and protecting release dates.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- AI-Native QA & DevOps -->
   <section id="ai-devops">
     <div class="container">
@@ -1639,7 +2090,7 @@
             <p>Anticipating failure conditions like an end user and isolating root causes via logs, Charles Proxy, and analytics.</p>
             <ul class="evo-list">
               <li><i class="fas fa-check"></i> Boundary, equivalence &amp; risk-based design</li>
-              <li><i class="fas fa-check"></i> Real-time Jenkins &amp; Sauce Labs execution</li>
+              <li><i class="fas fa-check"></i> Manual regression, exploratory &amp; release validation</li>
               <li><i class="fas fa-check"></i> Healthcare &amp; subscription edge cases</li>
             </ul>
           </div>
@@ -1658,13 +2109,116 @@
           <div class="evo-step">
             <span class="evo-badge badge-lab"><i class="fas fa-cloud"></i> Personal DevOps Lab</span>
             <h3>3. DevOps for Agent Deployments</h3>
-            <p>Building personal cloud &amp; CI/CD skills on top of real-time Jenkins experience to host and manage QA agents.</p>
+            <p>Building personal cloud &amp; CI/CD skills alongside Jenkins QA experience to host and manage QA agents.</p>
             <ul class="evo-list">
               <li><i class="fas fa-check"></i> CI/CD pipelines (Jenkins, GitHub Actions)</li>
               <li><i class="fas fa-check"></i> Managing agent deployments &amp; environments</li>
               <li><i class="fas fa-check"></i> Cloud &amp; containerization fundamentals (learning)</li>
             </ul>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 -> 3: End-to-End CI/CD Architecture Tree -->
+  <section id="ci-architecture">
+    <div class="container">
+      <div class="pipeline-shell">
+        <div class="slide-head" style="margin-bottom: 8px;">
+          <div>
+            <span class="section-kicker">Architecture &amp; Execution Flow</span>
+            <h2 style="font-size: clamp(1.5rem, 2.6vw, 2.05rem);">IDE &rarr; Cloud &rarr; Jenkins &rarr; Execution &amp; Logs</h2>
+          </div>
+          <button class="sim-btn" id="runArchBtn">▶ Simulate E2E Run</button>
+        </div>
+        <p style="color: var(--text-muted); font-size: 0.94rem;">End-to-end automated quality gate: how tests move from a QA engineer's IDE into GitHub, trigger Jenkins CI builds, run across real devices, and produce clear Go/No-Go release reports.</p>
+
+        <div class="arch-tree" id="archTree">
+          <div class="arch-node active" data-node="0">
+            <span class="arch-phase-pill">1 • START</span>
+            <div class="arch-logo logo-ide" title="VS Code / Playwright / Appium">
+              <i class="fas fa-code"></i>
+            </div>
+            <strong>IDE &amp; Scripts</strong>
+            <span>Playwright (TS), Appium &amp; Selenium</span>
+            <div class="arch-io">Write &rarr; Dry-Run</div>
+          </div>
+
+          <div class="arch-arrow"><i class="fas fa-arrow-right"></i></div>
+
+          <div class="arch-node" data-node="1">
+            <span class="arch-phase-pill">2 • TRIGGER</span>
+            <div class="arch-logo logo-gh" title="GitHub Cloud">
+              <i class="fab fa-github"></i>
+            </div>
+            <strong>GitHub Cloud</strong>
+            <span>PR Review, Lint &amp; Webhook</span>
+            <div class="arch-io">Push &rarr; Trigger CI</div>
+          </div>
+
+          <div class="arch-arrow"><i class="fas fa-arrow-right"></i></div>
+
+          <div class="arch-node" data-node="2">
+            <span class="arch-phase-pill">3 • CI GATE</span>
+            <div class="arch-logo logo-jenkins" title="Jenkins CI">
+              <i class="fab fa-jenkins"></i>
+            </div>
+            <strong>Jenkins CI</strong>
+            <span>Build, Secrets &amp; Parallel Run</span>
+            <div class="arch-io">Build &rarr; Gate</div>
+          </div>
+
+          <div class="arch-arrow"><i class="fas fa-arrow-right"></i></div>
+
+          <div class="arch-node" data-node="3">
+            <span class="arch-phase-pill">4 • EXECUTION</span>
+            <div class="arch-logo logo-sauce" title="Real Devices &amp; API Testing">
+              <i class="fab fa-android"></i>
+            </div>
+            <strong>Real Devices &amp; APIs</strong>
+            <span>14+ iOS/Android, Proxy &amp; ADB</span>
+            <div class="arch-io">14+ OS &rarr; Logs</div>
+          </div>
+
+          <div class="arch-arrow"><i class="fas fa-arrow-right"></i></div>
+
+          <div class="arch-node" data-node="4">
+            <span class="arch-phase-pill">5 • END</span>
+            <div class="arch-logo logo-report" title="TestRail &amp; Jira Sign-Off">
+              <i class="fas fa-clipboard-check"></i>
+            </div>
+            <strong>Reports &amp; Sign-Off</strong>
+            <span>TestRail Sync, Jira &amp; Go/No-Go</span>
+            <div class="arch-io">Pass/Fail &rarr; Release</div>
+          </div>
+        </div>
+
+        <div class="arch-inspector">
+          <div class="arch-box" id="archLogBox">
+            <div style="color:#f1f5f9; font-family:'Inter',sans-serif; font-size:0.84rem; margin-bottom:8px; padding-bottom:8px; border-bottom:1px solid rgba(148,163,184,0.2);">
+              <strong style="color:#38bdf8;">Manager View:</strong> QA writes modular Playwright (TypeScript), Appium (Java), and Selenium scripts in the IDE, verifies them locally, and pushes to GitHub to start automated validation.
+            </div>
+            <div style="color:#38bdf8; margin-bottom:4px;">// Step 1: Author &amp; Trigger from IDE</div>
+            <div>$ npx playwright test tests/ehr-billing.spec.ts --project=chromium</div>
+            <div>$ mvn test -Dsuite=life360-mobile-regression.xml</div>
+            <div>$ git push origin feat/release-regression</div>
+            <div style="color:#34d399;">&#10003; Scripts validated locally &bull; Pushed to GitHub Cloud</div>
+          </div>
+          <div class="arch-box">
+            <div style="color:#38bdf8;">// Release Quality Gate (Executive Summary)</div>
+            <div class="pass-fail-grid">
+              <div class="pf-stat"><strong id="pfTotal" style="color:#f1f5f9;">142</strong><span>Total Scenarios</span></div>
+              <div class="pf-stat"><strong id="pfPass" style="color:#10b981;">140 Passed</strong><span id="pfPassSub">Core &amp; API Flows</span></div>
+              <div class="pf-stat"><strong id="pfFail" style="color:#f87171;">2 Fixed</strong><span id="pfFailSub">Retested &amp; Verified</span></div>
+              <div class="pf-stat"><strong id="pfStatus" style="color:#38bdf8;">SUCCESS</strong><span id="pfDuration">Duration: 3m 42s</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="manager-note">
+          <i class="fas fa-shield-halved"></i>
+          <div><strong>Release Governance Value:</strong> Every code change is automatically verified against regression suites, real devices, and API contracts before reaching TestFlight or Google Play Beta—giving managers full visibility into pass rates, defect status, and release readiness.</div>
         </div>
       </div>
     </div>
@@ -1690,8 +2244,12 @@
 
       <div class="skills-grid">
         <div class="skill-box" data-cat="mobile">
+          <div class="skill-box-top"><h4>Manual &amp; Exploratory QA</h4><span class="level-pill pro">Production</span></div>
+          <p>Boundary Value Analysis, Equivalence Partitioning, Decision Tables, Smoke, Sanity, UAT &amp; Bug Bashes.</p>
+        </div>
+        <div class="skill-box" data-cat="mobile">
           <div class="skill-box-top"><h4>iOS &amp; Android Real-Device QA</h4><span class="level-pill pro">Production</span></div>
-          <p>14+ devices across OS versions, permissions, background services, and network switching.</p>
+          <p>14+ devices across OS versions, permissions, background services, and poor/offline network switching.</p>
         </div>
         <div class="skill-box" data-cat="mobile">
           <div class="skill-box-top"><h4>ADB, Logcat &amp; Charles Proxy</h4><span class="level-pill pro">Production</span></div>
@@ -1715,7 +2273,7 @@
         </div>
         <div class="skill-box" data-cat="healthcare">
           <div class="skill-box-top"><h4>EHR/ERP Platforms</h4><span class="level-pill pro">Production</span></div>
-          <p>Aprima, Athenahealth, HealthFusion, and custom US healthcare provider software.</p>
+          <p>End-to-end functional, API, and UAT testing of US healthcare ERP/EHR and custom provider platforms.</p>
         </div>
         <div class="skill-box" data-cat="healthcare">
           <div class="skill-box-top"><h4>RCM, Billing &amp; Migrations</h4><span class="level-pill pro">Production</span></div>
@@ -1730,12 +2288,45 @@
           <p>Feature flag rollout verification, staged releases, and telemetry checks.</p>
         </div>
         <div class="skill-box" data-cat="analytics">
-          <div class="skill-box-top"><h4>Jenkins, Sauce Labs &amp; TestRail</h4><span class="level-pill pro">Production</span></div>
-          <p>Real-time CI test execution, Jira defect lifecycle, Confluence, and release readiness.</p>
+          <div class="skill-box-top"><h4>Jenkins, TestRail &amp; Jira</h4><span class="level-pill pro">Production</span></div>
+          <p>Release build verification, test case management, Jira defect lifecycle, and Confluence.</p>
         </div>
         <div class="skill-box" data-cat="ainative">
           <div class="skill-box-top"><h4>AI-Native QA &amp; Agents</h4><span class="level-pill learn">Building / R&amp;D</span></div>
           <p>Prompt engineering for test design, working with &amp; building QA agents, and cloud DevOps basics.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 -> 4: End-to-End Quality Playbook -->
+  <section id="e2e-playbook">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">End-to-End Methodology</span>
+        <h2>Bridging Tools to Real-World Releases</h2>
+        <p>How manual precision, API debugging, and automation work together across every release cycle.</p>
+      </div>
+      <div class="playbook-grid">
+        <div class="play-card">
+          <span class="play-step mono">01 • DESIGN</span>
+          <h3>Structured Test Design</h3>
+          <p>Boundary Value Analysis, Equivalence Partitioning, and Decision Tables in TestRail—augmented with AI prompt reviews.</p>
+        </div>
+        <div class="play-card">
+          <span class="play-step mono">02 • FULL-STACK</span>
+          <h3>UI + API + Traffic</h3>
+          <p>Validating frontend behavior alongside Postman REST payloads, Charles Proxy traces, and EHR/ERP database state.</p>
+        </div>
+        <div class="play-card">
+          <span class="play-step mono">03 • DEVICES</span>
+          <h3>Real-World Conditions</h3>
+          <p>Testing across 14+ iOS/Android devices for offline recovery, 4G/Wi-Fi switching, OS permissions, and Sandbox IAP.</p>
+        </div>
+        <div class="play-card">
+          <span class="play-step mono">04 • RELEASE</span>
+          <h3>Rollout &amp; Telemetry</h3>
+          <p>Verifying LaunchDarkly feature flags, Amplitude/Statsig events, Braze journeys, and TestFlight/Play Beta sign-off.</p>
         </div>
       </div>
     </div>
@@ -1762,7 +2353,7 @@
             <li><strong>Comprehensive Coverage:</strong> Authored and executed 150+ test scenarios in TestRail across location tracking, safety alerts, messaging, accounts, and subscriptions.</li>
             <li><strong>Real-Device &amp; Network Validation:</strong> Tested across 14+ Android and iOS devices under poor connectivity, offline transitions, and network switching; led beta testing via TestFlight and Google Play Beta.</li>
             <li><strong>Monetization &amp; Telemetry:</strong> Validated in-app purchases and renewals via Apple Sandbox and Google Play; verified events in Amplitude and Statsig, engagement in Braze, and rollouts in LaunchDarkly.</li>
-            <li><strong>Deep Debugging &amp; Automation:</strong> Isolated root causes using Charles Proxy, ADB, Android Logcat, and Postman; maintained Appium (Java) regression scripts executed via Jenkins and Sauce Labs.</li>
+            <li><strong>Deep Debugging &amp; Automation:</strong> Isolated root causes using Charles Proxy, ADB, Android Logcat, and Postman; maintained Appium (Java) regression scripts and supported release runs in Jenkins.</li>
           </ul>
         </article>
 
@@ -1774,7 +2365,7 @@
             <p class="exp-domain">Hyderabad, India • Healthcare ERP/EHR, LMS &amp; Web Platforms</p>
           </div>
           <ul class="exp-bullets">
-            <li><strong>Healthcare ERP/EHR Testing:</strong> Performed end-to-end manual and UAT testing of Aprima, Athena, HealthFusion, and custom US healthcare software covering registration, scheduling, billing, and claims.</li>
+            <li><strong>Healthcare ERP/EHR Testing:</strong> Performed end-to-end manual, API, and UAT testing of US healthcare ERP/EHR platforms covering patient registration, scheduling, billing, claims, and data integrations.</li>
             <li><strong>Platform &amp; LMS Delivery:</strong> Validated REEL LMS web/mobile apps, e-commerce payments, and an online medical college mock examination platform across browsers and devices.</li>
             <li><strong>Automation Impact:</strong> Built Selenium (Java) regression scripts for critical flows, reducing regression cycle time.</li>
             <li><strong>Agile Leadership:</strong> Served as Scrum Master facilitating sprint ceremonies and collaborating directly with the client CTO and developers on requirements and release notes.</li>
@@ -1807,7 +2398,7 @@
           <div>
             <span class="case-type">HEALTHCARE ERP &amp; RCM • TECHO2</span>
             <h3>EHR/ERP Data Migration &amp; Billing Integrity</h3>
-            <p>Performed end-to-end QA and UAT to validate patient registration, claims, eligibility, and legacy-to-new office data integrations across Aprima, Athena, and HealthFusion.</p>
+            <p>Performed end-to-end QA, API validation, and UAT to verify patient registration, claims, eligibility, and legacy-to-new office data integrations across healthcare ERP/EHR systems.</p>
           </div>
           <div class="case-outcome">Outcome: Early detection of critical workflow defects &amp; strong client trust during UAT.</div>
         </div>
@@ -2172,6 +2763,98 @@
       }
 
       requestAnimationFrame(step);
+    });
+
+    // 1 -> 2: SDLC x STLC Interactive Stages
+    const stlcData = [
+      {
+        sdlc: 'Product & Engineering define PRDs, user stories, and acceptance criteria for mobile, web, or EHR features.',
+        stlc: 'Question requirements early, identify edge cases (permissions, billing, offline states), and map entry/exit criteria.',
+        ai: 'Prompt-driven requirement analysis surfaces hidden boundary conditions and generates structured test matrices in minutes.',
+        deliv: 'Deliverables: Edge-Case Matrix, Entry/Exit Criteria • Tools: Jira, Confluence, AI Prompt Templates'
+      },
+      {
+        sdlc: 'Architecture review, API contract definition, and sprint estimation during planning.',
+        stlc: 'Define test strategy, device/browser matrix (14+ iOS & Android), and smoke/regression scope in TestRail.',
+        ai: 'AI assistants prioritize high-risk regression paths based on changed modules and historical defect patterns.',
+        deliv: 'Deliverables: Test Plan, 14+ Device Matrix, Risk Register • Tools: TestRail, Jira'
+      },
+      {
+        sdlc: 'Developers implement UI, REST endpoints, and database/EHR integrations.',
+        stlc: 'Author manual test cases (BVA, equivalence, decision tables) and build Playwright/Appium/Selenium scripts.',
+        ai: 'AI accelerates Playwright TypeScript script scaffolding and generates realistic negative/boundary test payloads.',
+        deliv: 'Deliverables: 150+ Test Cases, Automated Regression Suites • Tools: Playwright, Appium, Selenium, TestNG'
+      },
+      {
+        sdlc: 'Feature branches merge to staging and trigger CI builds.',
+        stlc: 'Run functional, exploratory, API (Postman), Charles Proxy, ADB Logcat, and automated CI suites via Jenkins.',
+        ai: 'AI QA agents help triage console/network logs faster and flag root causes across failing test runs.',
+        deliv: 'Deliverables: Execution Reports, Bug Logs, Network Traces • Tools: TestRail, Jenkins, Charles Proxy, ADB'
+      },
+      {
+        sdlc: 'Staged production rollout via TestFlight, Play Beta, and feature flags.',
+        stlc: 'Verify LaunchDarkly rollouts, Amplitude/Statsig telemetry, Braze journeys, and final Go/No-Go sign-off.',
+        ai: 'Automated release checklists and anomaly summaries keep post-release defect rates near zero.',
+        deliv: 'Deliverables: Release Notes, Telemetry Sign-Off • Tools: TestFlight, Play Beta, LaunchDarkly, Amplitude, Statsig'
+      }
+    ];
+
+    const stlcNodes = document.querySelectorAll('#stlcTrack .stlc-node');
+    function selectStlc(idx) {
+      stlcNodes.forEach((n, i) => n.classList.toggle('active', i === idx));
+      const d = stlcData[idx];
+      document.getElementById('sdlcText').textContent = d.sdlc;
+      document.getElementById('stlcText').textContent = d.stlc;
+      document.getElementById('aiStlcText').textContent = d.ai;
+      document.getElementById('stlcDeliverables').textContent = d.deliv;
+    }
+    stlcNodes.forEach(n => n.addEventListener('click', () => selectStlc(Number(n.dataset.stage))));
+
+    document.getElementById('animateStlcBtn')?.addEventListener('click', () => {
+      stlcNodes.forEach((_, i) => setTimeout(() => selectStlc(i), i * 650));
+    });
+
+    // 2 -> 3: CI/CD Architecture Tree Interactive Nodes
+    const archData = [
+      `<div style="color:#f1f5f9; font-family:'Inter',sans-serif; font-size:0.84rem; margin-bottom:8px; padding-bottom:8px; border-bottom:1px solid rgba(148,163,184,0.2);"><strong style="color:#38bdf8;">Manager View:</strong> QA writes modular Playwright (TypeScript), Appium (Java), and Selenium scripts in the IDE, verifies them locally, and pushes to GitHub to start automated validation.</div><div style="color:#38bdf8; margin-bottom:4px;">// Step 1: Author &amp; Trigger from IDE</div><div>$ npx playwright test tests/ehr-billing.spec.ts --project=chromium</div><div>$ mvn test -Dsuite=life360-mobile-regression.xml</div><div>$ git push origin feat/release-regression</div><div style="color:#34d399;">&#10003; Scripts validated locally &bull; Pushed to GitHub Cloud</div>`,
+      `<div style="color:#f1f5f9; font-family:'Inter',sans-serif; font-size:0.84rem; margin-bottom:8px; padding-bottom:8px; border-bottom:1px solid rgba(148,163,184,0.2);"><strong style="color:#38bdf8;">Manager View:</strong> GitHub Cloud enforces peer review and code-quality checks on every pull request, then automatically notifies Jenkins via webhook—eliminating manual build triggers.</div><div style="color:#38bdf8; margin-bottom:4px;">// Step 2: GitHub Cloud &amp; Webhook Trigger</div><div>[GitHub] PR #184 merged to main (commit 8f3a1c2)</div><div>[Checks] TypeScript lint &amp; dependency cache OK</div><div>[Webhook] POST https://jenkins.ci/job/qa-regression/build</div><div style="color:#34d399;">&#10003; Jenkins build #420 queued automatically</div>`,
+      `<div style="color:#f1f5f9; font-family:'Inter',sans-serif; font-size:0.84rem; margin-bottom:8px; padding-bottom:8px; border-bottom:1px solid rgba(148,163,184,0.2);"><strong style="color:#38bdf8;">Manager View:</strong> Jenkins prepares the staging build and triggers sanity/regression checks before manual exploratory and real-device sign-off.</div><div style="color:#38bdf8; margin-bottom:4px;">// Step 3: Jenkins CI Build &amp; Gate</div><div>[Stage: Checkout] Cloned repo &amp; loaded build config</div><div>[Stage: Build] Staging IPA/APK &amp; regression suite ready</div><div>[Stage: Smoke] Core login, alerts &amp; API health passed</div><div style="color:#34d399;">&#10003; Build #420 SUCCESS in 3m 42s</div>`,
+      `<div style="color:#f1f5f9; font-family:'Inter',sans-serif; font-size:0.84rem; margin-bottom:8px; padding-bottom:8px; border-bottom:1px solid rgba(148,163,184,0.2);"><strong style="color:#38bdf8;">Manager View:</strong> Manual exploratory, regression, and API checks run across 14+ real iOS and Android devices while inspecting Charles Proxy traffic and ADB logs.</div><div style="color:#38bdf8; margin-bottom:4px;">// Step 4: Real-Device Manual &amp; API Testing</div><div>[Devices] iPhone 15 (iOS 18) &bull; Pixel 8 (Android 15)</div><div>[Charles] POST /v1/claims/sync 200 OK (42ms)</div><div>[ADB Log] D/Life360: Background alert &amp; IAP Sandbox verified</div><div style="color:#34d399;">&#10003; All 14+ real-device checks green</div>`,
+      `<div style="color:#f1f5f9; font-family:'Inter',sans-serif; font-size:0.84rem; margin-bottom:8px; padding-bottom:8px; border-bottom:1px solid rgba(148,163,184,0.2);"><strong style="color:#38bdf8;">Manager View:</strong> Results sync directly to TestRail and Jira—giving leadership clear pass/fail metrics, verified bug fixes, and a confident Go/No-Go decision for TestFlight and Play Beta.</div><div style="color:#38bdf8; margin-bottom:4px;">// Step 5: Pass/Fail Logs, Defect Triage &amp; Sign-Off</div><div>[Summary] 142 Total | 140 Passed | 2 Flaky Fixed &amp; Retested</div><div>[Bug #312] Claims payload mismatch &rarr; Fixed &amp; Verified</div><div>[TestRail] Run #420 synced &bull; Release Notes exported</div><div style="color:#34d399;">&#10003; Release Gate: APPROVED for TestFlight / Play Beta</div>`
+    ];
+
+    const archMetrics = [
+      { total: '142', pass: '0 Passed', passSub: 'Queued in IDE', fail: '0 Issues', failSub: 'Local dry-run OK', status: 'READY', statusColor: '#38bdf8', dur: 'Local check: 12s' },
+      { total: '142', pass: '0 Passed', passSub: 'PR Checks OK', fail: '0 Issues', failSub: 'Webhook triggered', status: 'QUEUED', statusColor: '#38bdf8', dur: 'Build #420 queued' },
+      { total: '142', pass: '64 Passed', passSub: 'Smoke & APIs', fail: '0 Issues', failSub: 'Running suites...', status: 'RUNNING', statusColor: '#facc15', dur: 'Elapsed: 1m 18s' },
+      { total: '142', pass: '138 Passed', passSub: '14+ Real Devices', fail: '2 Found', failSub: 'Bug #312 triaged', status: 'TESTING', statusColor: '#facc15', dur: 'Elapsed: 2m 54s' },
+      { total: '142', pass: '140 Passed', passSub: 'Core & API Flows', fail: '2 Fixed', failSub: 'Retested & Verified', status: 'SUCCESS', statusColor: '#10b981', dur: 'Duration: 3m 42s' }
+    ];
+
+    const archNodes = document.querySelectorAll('#archTree .arch-node');
+    function selectArch(idx, markSuccess = false) {
+      archNodes.forEach((n, i) => {
+        n.classList.toggle('active', i === idx);
+        if (markSuccess && i <= idx) n.classList.add('success');
+        else if (!markSuccess) n.classList.remove('success');
+      });
+      document.getElementById('archLogBox').innerHTML = archData[idx];
+      const m = archMetrics[idx];
+      document.getElementById('pfTotal').textContent = m.total;
+      document.getElementById('pfPass').textContent = m.pass;
+      document.getElementById('pfPassSub').textContent = m.passSub;
+      document.getElementById('pfFail').textContent = m.fail;
+      document.getElementById('pfFailSub').textContent = m.failSub;
+      const st = document.getElementById('pfStatus');
+      st.textContent = m.status;
+      st.style.color = m.statusColor;
+      document.getElementById('pfDuration').textContent = m.dur;
+    }
+    archNodes.forEach(n => n.addEventListener('click', () => selectArch(Number(n.dataset.node))));
+
+    document.getElementById('runArchBtn')?.addEventListener('click', () => {
+      archNodes.forEach(n => n.classList.remove('success', 'active'));
+      archNodes.forEach((_, i) => setTimeout(() => selectArch(i, true), i * 650));
     });
   </script>
 </body>
