@@ -1,915 +1,2192 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sunil Seedarla | Senior QA Engineer Portfolio</title>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<style>
-  :root {
-    --primary: #2f855a;
-    --primary-light: #68d391;
-    --secondary: #63b3ed;
-    --accent: #f6ad55;
-    --accent-pink: #fbb6ce;
-    --dark: #2d3748;
-    --light: #f7fafc;
-    --gray: #718096;
-    --white: #ffffff;
-    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    --transition: all 0.3s ease;
-  }
-  
-  * { 
-    margin: 0; 
-    padding: 0; 
-    box-sizing: border-box; 
-  }
-  
-  body { 
-    font-family: 'Montserrat', sans-serif; 
-    background: var(--light); 
-    color: var(--dark);
-    line-height: 1.6;
-    position: relative;
-    overflow-x: hidden;
-  }
-
-  /* Navigation */
-  .navbar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    background: rgba(255, 255, 255, 0.95);
-    box-shadow: var(--shadow);
-    z-index: 1000;
-    padding: 1rem 2rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    transition: var(--transition);
-  }
-  
-  .navbar.scrolled {
-    padding: 0.7rem 2rem;
-  }
-  
-  .nav-logo {
-    font-weight: 700;
-    font-size: 1.5rem;
-    color: var(--primary);
-  }
-  
-  .nav-links {
-    display: flex;
-    list-style: none;
-  }
-  
-  .nav-links li {
-    margin-left: 2rem;
-  }
-  
-  .nav-links a {
-    text-decoration: none;
-    color: var(--dark);
-    font-weight: 600;
-    font-size: 0.9rem;
-    transition: var(--transition);
-  }
-  
-  .nav-links a:hover {
-    color: var(--primary);
-  }
-  
-  .mobile-menu-btn {
-    display: none;
-    background: none;
-    border: none;
-    font-size: 1.5rem;
-    cursor: pointer;
-    color: var(--dark);
-  }
-
-  /* Floating background circles */
-  .circle { 
-    position: absolute; 
-    border-radius: 50%; 
-    opacity: 0.1; 
-    animation: float 20s linear infinite; 
-    z-index: -1; 
-    filter: blur(10px);
-  }
-  
-  .circle1 { 
-    width: 120px; 
-    height: 120px; 
-    background: var(--primary-light); 
-    top: 10%; 
-    left: 5%; 
-    animation-duration: 25s; 
-  }
-  
-  .circle2 { 
-    width: 200px; 
-    height: 200px; 
-    background: var(--secondary); 
-    top: 30%; 
-    left: 70%; 
-    animation-duration: 30s; 
-  }
-  
-  .circle3 { 
-    width: 80px; 
-    height: 80px; 
-    background: var(--accent); 
-    top: 50%; 
-    left: 25%; 
-    animation-duration: 20s; 
-  }
-  
-  .circle4 { 
-    width: 150px; 
-    height: 150px; 
-    background: var(--accent-pink); 
-    top: 70%; 
-    left: 50%; 
-    animation-duration: 35s; 
-  }
-
-  @keyframes float { 
-    0% { transform: translateY(0px) rotate(0deg); } 
-    50% { transform: translateY(-50px) rotate(180deg); } 
-    100% { transform: translateY(0px) rotate(360deg); } 
-  }
-
-  /* Hero Section */
-  .hero {
-    background: linear-gradient(135deg, #a8edea, #fed6e3);
-    color: var(--dark);
-    text-align: center;
-    padding: 8rem 2rem 6rem 2rem;
-    border-bottom-left-radius: 50% 10%;
-    border-bottom-right-radius: 50% 10%;
-    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
-    position: relative;
-    z-index: 1;
-    margin-top: 60px;
-  }
-  
-  .hero-content {
-    max-width: 800px;
-    margin: 0 auto;
-  }
-  
-  .hero h1 { 
-    font-size: 3.5rem; 
-    margin-bottom: 1rem; 
-    line-height: 1.2;
-  }
-  
-  .hero-tagline {
-    font-size: 1.5rem;
-    margin-bottom: 1.5rem;
-    color: var(--dark);
-    font-weight: 500;
-  }
-  
-  .hero p { 
-    font-size: 1.2rem; 
-    margin-bottom: 2rem;
-  }
-  
-  .hero-buttons {
-    display: flex;
-    justify-content: center;
-    gap: 1rem;
-    flex-wrap: wrap;
-  }
-  
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.8rem 1.8rem;
-    border-radius: 50px;
-    text-decoration: none;
-    font-weight: 600;
-    transition: var(--transition);
-    border: 2px solid transparent;
-  }
-  
-  .btn-primary {
-    background: var(--primary);
-    color: var(--white);
-  }
-  
-  .btn-primary:hover {
-    background: transparent;
-    color: var(--primary);
-    border-color: var(--primary);
-    transform: translateY(-3px);
-  }
-  
-  .btn-outline {
-    background: transparent;
-    color: var(--primary);
-    border-color: var(--primary);
-  }
-  
-  .btn-outline:hover {
-    background: var(--primary);
-    color: var(--white);
-    transform: translateY(-3px);
-  }
-  
-  .btn i {
-    margin-right: 0.5rem;
-  }
-
-  /* Highlights Section */
-  .highlights { 
-    display: flex; 
-    justify-content: center; 
-    flex-wrap: wrap; 
-    gap: 1.5rem; 
-    margin: -2rem auto 4rem auto; 
-    max-width: 1200px;
-    opacity: 0; 
-    transform: translateY(30px); 
-    transition: all 1s ease; 
-  }
-  
-  .highlight-card {
-    background: var(--white); 
-    flex: 1 1 220px; 
-    padding: 2rem; 
-    border-radius: 12px;
-    text-align: center; 
-    font-weight: 600; 
-    color: var(--dark); 
-    box-shadow: var(--shadow); 
-    cursor: default;
-    transition: var(--transition);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-  
-  .highlight-icon {
-    font-size: 2rem;
-    margin-bottom: 1rem;
-    color: var(--primary);
-  }
-  
-  .highlight-card:hover { 
-    transform: translateY(-10px); 
-    box-shadow: 0 12px 25px rgba(0,0,0,0.15); 
-  }
-
-  /* Main Content Sections */
-  .section {
-    padding: 4rem 2rem;
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-  
-  .section-title {
-    text-align: center;
-    margin-bottom: 3rem;
-    position: relative;
-  }
-  
-  .section-title h2 {
-    font-size: 2.5rem;
-    color: var(--primary);
-    display: inline-block;
-    margin-bottom: 1rem;
-  }
-  
-  .section-title::after {
-    content: '';
-    display: block;
-    width: 80px;
-    height: 4px;
-    background: var(--primary-light);
-    margin: 0 auto;
-    border-radius: 2px;
-  }
-
-  /* Skills Section */
-  .skills-container {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 1.5rem;
-    margin-bottom: 3rem;
-  }
-  
-  .skill-category {
-    background: var(--white);
-    border-radius: 12px;
-    padding: 1.5rem;
-    box-shadow: var(--shadow);
-    transition: var(--transition);
-  }
-  
-  .skill-category:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
-  }
-  
-  .skill-category h3 {
-    color: var(--primary);
-    margin-bottom: 1rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 2px solid var(--primary-light);
-  }
-  
-  .skill-list {
-    list-style: none;
-  }
-  
-  .skill-list li {
-    padding: 0.7rem 0;
-    border-bottom: 1px solid #eee;
-    display: flex;
-    align-items: center;
-  }
-  
-  .skill-list li:last-child {
-    border-bottom: none;
-  }
-  
-  .skill-list li i {
-    color: var(--primary);
-    margin-right: 0.7rem;
-    font-size: 0.9rem;
-  }
-
-  /* Experience Section */
-  .timeline {
-    position: relative;
-    max-width: 900px;
-    margin: 0 auto;
-  }
-  
-  .timeline::after {
-    content: '';
-    position: absolute;
-    width: 4px;
-    background: var(--primary-light);
-    top: 0;
-    bottom: 0;
-    left: 50%;
-    margin-left: -2px;
-  }
-  
-  .timeline-item {
-    padding: 10px 40px;
-    position: relative;
-    width: 50%;
-    opacity: 0;
-    transform: translateY(30px);
-    transition: all 1s ease;
-  }
-  
-  .timeline-item.show {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  
-  .timeline-item:nth-child(odd) {
-    left: 0;
-  }
-  
-  .timeline-item:nth-child(even) {
-    left: 50%;
-  }
-  
-  .timeline-item::after {
-    content: '';
-    position: absolute;
-    width: 20px;
-    height: 20px;
-    background: var(--white);
-    border: 4px solid var(--primary);
-    border-radius: 50%;
-    top: 20px;
-    z-index: 1;
-  }
-  
-  .timeline-item:nth-child(odd)::after {
-    right: -12px;
-  }
-  
-  .timeline-item:nth-child(even)::after {
-    left: -12px;
-  }
-  
-  .timeline-content {
-    padding: 1.5rem;
-    background: var(--white);
-    border-radius: 12px;
-    box-shadow: var(--shadow);
-    transition: var(--transition);
-  }
-  
-  .timeline-content:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
-  }
-  
-  .timeline-content h3 {
-    color: var(--primary);
-    margin-bottom: 0.5rem;
-  }
-  
-  .timeline-date {
-    display: block;
-    color: var(--gray);
-    font-size: 0.9rem;
-    margin-bottom: 1rem;
-    font-weight: 500;
-  }
-  
-  .timeline-content ul {
-    list-style: none;
-  }
-  
-  .timeline-content li {
-    margin-bottom: 0.5rem;
-    position: relative;
-    padding-left: 1.5rem;
-  }
-  
-  .timeline-content li::before {
-    content: '▹';
-    position: absolute;
-    left: 0;
-    color: var(--primary);
-  }
-
-  /* About Section */
-  .about-content {
-    background: var(--white);
-    padding: 3rem;
-    border-radius: 12px;
-    box-shadow: var(--shadow);
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    opacity: 0;
-    transform: translateY(30px);
-    transition: all 1s ease;
-  }
-  
-  .about-content.show {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  
-  .about-text {
-    margin-bottom: 1rem;
-  }
-
-  /* Contact Section */
-  .contact-section {
-    background: linear-gradient(135deg, #a8edea, #fed6e3);
-    padding: 4rem 2rem;
-    border-top-left-radius: 50% 10%;
-    border-top-right-radius: 50% 10%;
-  }
-  
-  .contact-container {
-    max-width: 800px;
-    margin: 0 auto;
-    text-align: center;
-  }
-  
-  .contact-links {
-    display: flex;
-    justify-content: center;
-    gap: 1.5rem;
-    margin-top: 2rem;
-    flex-wrap: wrap;
-  }
-  
-  .contact-link {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.8rem 1.5rem;
-    background: var(--white);
-    color: var(--primary);
-    border-radius: 50px;
-    text-decoration: none;
-    font-weight: 600;
-    transition: var(--transition);
-    box-shadow: var(--shadow);
-  }
-  
-  .contact-link:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
-  }
-  
-  .contact-link i {
-    margin-right: 0.5rem;
-    font-size: 1.2rem;
-  }
-
-  /* Footer */
-  footer { 
-    background: var(--dark); 
-    color: var(--light); 
-    text-align: center; 
-    padding: 2rem; 
-  }
-  
-  footer a { 
-    color: var(--primary-light); 
-    text-decoration: none; 
-    font-weight: bold; 
-    transition: var(--transition);
-  }
-  
-  footer a:hover { 
-    color: var(--white);
-    text-decoration: underline; 
-  }
-
-  /* Responsive Design */
-  @media (max-width: 900px) {
-    .navbar {
-      padding: 1rem;
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sunil Seedarla — Senior QA Engineer | Mobile, Web, Healthcare ERP & AI-Native QA</title>
+  <meta name="description" content="Portfolio of Sunil Seedarla, Senior QA Engineer with 6+ years in Mobile, Web, and Healthcare ERP/RCM testing, release validation, and AI-native QA workflows." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    :root {
+      --bg: #090d16;
+      --bg-elevated: #111827;
+      --bg-card: rgba(17, 24, 39, 0.72);
+      --bg-glass: rgba(15, 23, 42, 0.8);
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(56, 189, 248, 0.35);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --primary: #38bdf8;
+      --primary-soft: rgba(56, 189, 248, 0.12);
+      --indigo: #6366f1;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.12);
+      --cyan: #06b6d4;
+      --cyan-soft: rgba(6, 182, 212, 0.12);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.12);
+      --purple: #8b5cf6;
+      --purple-soft: rgba(139, 92, 246, 0.12);
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     }
-    
-    .nav-links {
+
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --bg-elevated: #ffffff;
+      --bg-card: rgba(255, 255, 255, 0.9);
+      --bg-glass: rgba(255, 255, 255, 0.88);
+      --border: rgba(15, 23, 42, 0.1);
+      --border-strong: rgba(2, 132, 199, 0.35);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-dim: #64748b;
+      --primary: #0284c7;
+      --primary-soft: rgba(2, 132, 199, 0.1);
+      --indigo: #4f46e5;
+      --accent: #059669;
+      --accent-soft: rgba(5, 150, 105, 0.1);
+      --cyan: #0891b2;
+      --cyan-soft: rgba(8, 145, 178, 0.1);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.1);
+      --purple: #7c3aed;
+      --purple-soft: rgba(124, 58, 237, 0.1);
+      --shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* Subtle architectural grid background */
+    .bg-grid {
       position: fixed;
-      top: 70px;
-      right: -100%;
-      background: var(--white);
-      width: 80%;
-      height: calc(100vh - 70px);
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      padding-top: 2rem;
-      transition: var(--transition);
-      box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+      inset: 0;
+      z-index: -2;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
     }
-    
-    .nav-links.active {
+
+    .bg-glow {
+      position: fixed;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      filter: blur(130px);
+      opacity: 0.16;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .glow-1 {
+      top: -180px;
+      left: -120px;
+      background: var(--accent);
+    }
+
+    .glow-2 {
+      bottom: -200px;
+      right: -120px;
+      background: var(--cyan);
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Outfit', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
       right: 0;
+      z-index: 1000;
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      transition: var(--transition);
     }
-    
-    .nav-links li {
-      margin: 1.5rem 0;
+
+    .nav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
     }
-    
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--indigo), var(--cyan));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      list-style: none;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-strong);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.65); }
+      70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
     .mobile-menu-btn {
+      display: none;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 132px 0 84px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--cyan);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 4.8vw, 3.8rem);
+      line-height: 1.08;
+      margin-bottom: 16px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, var(--primary), var(--indigo));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-role {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .hero-desc {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 600px;
+      margin-bottom: 28px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 34px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      text-decoration: none;
+      transition: var(--transition);
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--indigo), var(--cyan));
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.28);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(6, 182, 212, 0.38);
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .metric-item strong {
+      display: block;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.55rem;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .metric-item span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* GitHub Avatar in Hero */
+    .hero-identity {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .hero-avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--primary);
+      box-shadow: 0 0 0 4px var(--primary-soft);
+      background: linear-gradient(135deg, var(--indigo), var(--cyan));
+      flex-shrink: 0;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--cyan);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 0;
+    }
+
+    /* Interactive QA Workbench Carousel */
+    .qa-carousel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .carousel-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .carousel-title {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .c-ctrl-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 0.75rem;
+      transition: var(--transition);
+    }
+
+    .c-ctrl-btn:hover {
+      color: var(--primary);
+      border-color: var(--border-strong);
+    }
+
+    .carousel-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .c-pill {
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .c-pill.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--border-strong);
+    }
+
+    .c-slide {
+      display: none;
+      background: rgba(2, 6, 23, 0.52);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      min-height: 270px;
+    }
+
+    [data-theme="light"] .c-slide {
+      background: #f8fafc;
+    }
+
+    .c-slide.active {
+      display: block;
+      animation: slideFade 0.3s ease;
+    }
+
+    @keyframes slideFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .slide-head strong {
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .sim-btn {
+      padding: 5px 11px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .sim-btn:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Slide 1: Jenkins Pipeline */
+    .jenkins-stages {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .j-stage {
+      padding: 8px 6px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      transition: var(--transition);
+    }
+
+    .j-stage.done {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .j-stage.running {
+      border-color: var(--border-strong);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .console-log {
+      background: rgba(2, 6, 23, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.73rem;
+      line-height: 1.6;
+      color: #cbd5e1;
+      max-height: 135px;
+      overflow-y: auto;
+    }
+
+    [data-theme="light"] .console-log {
+      background: #0f172a;
+      color: #e2e8f0;
+    }
+
+    /* Slide 2: Mobile Device + ADB */
+    .mobile-lab-grid {
+      display: grid;
+      grid-template-columns: 145px 1fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .phone-mock {
+      background: var(--bg-elevated);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .phone-notch {
+      width: 44px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--border);
+      margin: 0 auto 4px;
+    }
+
+    .phone-action {
+      padding: 7px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      font-size: 0.72rem;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .phone-action:hover,
+    .phone-action.active {
+      border-color: var(--border-strong);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    /* Slide 3: Charles Proxy */
+    .proxy-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .proxy-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.73rem;
+    }
+
+    .status-pill-sm {
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 0.68rem;
+      font-weight: 600;
+    }
+
+    .st-ok { background: var(--accent-soft); color: var(--accent); }
+    .st-err { background: rgba(239, 68, 68, 0.14); color: #f87171; }
+
+    /* Slide 4: EHR Data Migration */
+    .mig-flow {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 10px;
+      align-items: center;
+      margin: 14px 0;
+    }
+
+    .mig-node {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+      font-size: 0.76rem;
+    }
+
+    .mig-pipe {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .mig-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary);
+      animation: migPulse 1.2s infinite ease-in-out;
+    }
+
+    .mig-dot:nth-child(2) { animation-delay: 0.2s; }
+    .mig-dot:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes migPulse {
+      0%, 100% { opacity: 0.25; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+
+    /* Slide 5: TestFlight & Play Beta */
+    .beta-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .beta-row {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+    }
+
+    .beta-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      margin-bottom: 7px;
+    }
+
+    .rollout-track {
+      height: 6px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .rollout-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--indigo), var(--accent));
+      border-radius: 999px;
+      transition: width 0.6s ease;
+    }
+
+    @media (max-width: 520px) {
+      .mobile-lab-grid {
+        grid-template-columns: 1fr;
+      }
+      .jenkins-stages {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* Sections */
+    section {
+      padding: 52px 0;
+    }
+
+    .section-head {
+      max-width: 680px;
+      margin-bottom: 28px;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+      margin-bottom: 12px;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+    }
+
+    /* Domain Pillars */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .pillar-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      transition: var(--transition);
+    }
+
+    .pillar-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .pillar-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      margin-bottom: 18px;
+    }
+
+    .icon-emerald { background: var(--accent-soft); color: var(--accent); }
+    .icon-cyan { background: var(--cyan-soft); color: var(--cyan); }
+    .icon-amber { background: var(--amber-soft); color: var(--amber); }
+    .icon-purple { background: var(--purple-soft); color: var(--purple); }
+
+    .pillar-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+    }
+
+    .pillar-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      padding: 4px 10px;
+      border-radius: 7px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    /* AI-Native QA & DevOps Showcase */
+    .ai-banner {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), rgba(6, 182, 212, 0.08));
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 36px;
+    }
+
+    .evolution-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 32px;
+      position: relative;
+    }
+
+    .evolution-bar::before {
+      content: '';
+      position: absolute;
+      top: 28px;
+      left: 10%;
+      right: 10%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--cyan), var(--purple));
+      opacity: 0.45;
+      z-index: 0;
+    }
+
+    .evo-step {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      position: relative;
+      z-index: 1;
+      transition: var(--transition);
+    }
+
+    .evo-step:hover {
+      transform: translateY(-5px);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Opt-in Pac-Man QA Bug Hunter Overlay */
+    .bug-hunt-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .bug-hunt-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--primary);
+    }
+
+    @keyframes uiShake {
+      0%, 100% { transform: translate(0, 0) rotate(-1deg); }
+      25% { transform: translate(-3px, 2px) rotate(1deg); }
+      50% { transform: translate(3px, -2px) rotate(-1.5deg); }
+      75% { transform: translate(-2px, -1px) rotate(0.8deg); }
+    }
+
+    .bug-glitch {
+      outline: 2px dashed #ef4444 !important;
+      animation: uiShake 0.25s infinite !important;
+      filter: contrast(1.08);
+    }
+
+    .bug-fixed-flash {
+      outline: 2px solid var(--accent) !important;
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.35) !important;
+      transition: all 0.25s ease !important;
+    }
+
+    .qa-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      display: none;
+    }
+
+    .qa-overlay.active {
       display: block;
     }
-    
-    .hero h1 {
-      font-size: 2.5rem;
+
+    .bug-sprite {
+      position: fixed;
+      width: 30px;
+      height: 30px;
+      margin-left: -15px;
+      margin-top: -15px;
+      filter: drop-shadow(0 4px 10px rgba(239, 68, 68, 0.65));
+      will-change: transform, left, top;
     }
-    
-    .hero-tagline {
-      font-size: 1.2rem;
+
+    .ai-qa-bot {
+      position: fixed;
+      width: 38px;
+      height: 38px;
+      margin-left: -19px;
+      margin-top: -19px;
+      filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.7));
+      will-change: transform, left, top;
     }
-    
-    .timeline::after {
-      left: 31px;
+
+    @keyframes botBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
     }
-    
-    .timeline-item {
+
+    .ai-qa-bot svg {
       width: 100%;
-      padding-left: 70px;
-      padding-right: 25px;
+      height: 100%;
+      animation: botBob 0.45s ease-in-out infinite;
     }
-    
-    .timeline-item:nth-child(even) {
-      left: 0;
-    }
-    
-    .timeline-item::after {
-      left: 20px;
-    }
-    
-    .timeline-item:nth-child(odd)::after {
-      right: auto;
-    }
-  }
 
-  @media (max-width: 600px) {
-    .hero {
-      padding: 6rem 1.5rem 4rem 1.5rem;
+    .qa-burst {
+      position: fixed;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      transform: translate(-50%, -50%) scale(0);
+      opacity: 0;
+      pointer-events: none;
     }
-    
-    .hero h1 {
-      font-size: 2rem;
+
+    .qa-burst.pop {
+      animation: burstPop 0.55s ease-out forwards;
     }
-    
-    .section {
-      padding: 3rem 1rem;
+
+    @keyframes burstPop {
+      0% { transform: translate(-50%, -50%) scale(0.4); opacity: 1; box-shadow: 0 0 0 0 #10b981, 0 0 0 0 #38bdf8; }
+      100% { transform: translate(-50%, -50%) scale(3.5); opacity: 0; box-shadow: 0 0 0 12px rgba(16,185,129,0), 0 0 0 24px rgba(56,189,248,0); }
     }
-    
-    .section-title h2 {
-      font-size: 2rem;
+
+    .qa-toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--bg-elevated);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: var(--accent);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      z-index: 10000;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
     }
-    
-    .about-content {
-      padding: 1.5rem;
+
+    .qa-toast.show {
+      opacity: 1;
+      transform: translateY(0);
     }
-    
-    .btn {
-      padding: 0.7rem 1.5rem;
+
+    @media (max-width: 980px) {
+      .evolution-bar::before {
+        display: none;
+      }
+    }
+
+    .evo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .badge-prod { background: var(--accent-soft); color: var(--accent); }
+    .badge-active { background: var(--cyan-soft); color: var(--cyan); }
+    .badge-lab { background: var(--purple-soft); color: var(--purple); }
+
+    .evo-step h3 {
+      font-size: 1.12rem;
+      margin-bottom: 8px;
+    }
+
+    .evo-step p {
       font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
     }
-  }
 
-  .show { 
-    opacity: 1 !important; 
-    transform: translateY(0px) !important; 
-  }
-</style>
+    .evo-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .evo-list li i {
+      color: var(--accent);
+      margin-right: 8px;
+      font-size: 0.8rem;
+    }
+
+    /* Filterable Skills Matrix */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--border-strong);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 16px;
+    }
+
+    .skill-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      transition: var(--transition);
+    }
+
+    .skill-box.hidden {
+      display: none;
+    }
+
+    .skill-box-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .skill-box h4 {
+      font-size: 1rem;
+    }
+
+    .level-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .level-pill.pro { color: var(--accent); border-color: var(--border-strong); }
+    .level-pill.focus { color: var(--cyan); }
+    .level-pill.learn { color: var(--purple); }
+
+    .skill-box p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Experience Timeline */
+    .exp-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .exp-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 28px;
+      transition: var(--transition);
+    }
+
+    .exp-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow);
+    }
+
+    .exp-meta h3 {
+      font-size: 1.25rem;
+      margin-bottom: 4px;
+    }
+
+    .exp-company {
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .exp-date {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
+    .exp-domain {
+      font-size: 0.84rem;
+      color: var(--text-dim);
+    }
+
+    .exp-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .exp-bullets li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    .exp-bullets li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .exp-bullets strong {
+      color: var(--text);
+    }
+
+    /* Case Studies */
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .case-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition);
+    }
+
+    .case-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .case-type {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--cyan);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .case-card h3 {
+      font-size: 1.18rem;
+      margin-bottom: 10px;
+    }
+
+    .case-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .case-outcome {
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Strengths & Education */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+    }
+
+    .info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+
+    .info-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 16px;
+    }
+
+    /* Contact */
+    .contact-box {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(6, 182, 212, 0.08));
+      border: 1px solid var(--border-strong);
+      border-radius: 24px;
+      padding: 48px 36px;
+      text-align: center;
+    }
+
+    .contact-box h2 {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      margin-bottom: 12px;
+    }
+
+    .contact-box p {
+      color: var(--text-muted);
+      max-width: 580px;
+      margin: 0 auto 28px;
+    }
+
+    .contact-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    footer {
+      padding: 32px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 0.86rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .hero-grid,
+      .pillars-grid,
+      .evolution-bar,
+      .cases-grid,
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+
+      .exp-card {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .hero-metrics {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .status-pill {
+        display: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        position: fixed;
+        top: 67px;
+        left: 0;
+        right: 0;
+        background: var(--bg-elevated);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        padding: 20px;
+        gap: 16px;
+        display: none;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .mobile-menu-btn {
+        display: grid;
+      }
+
+      .hero {
+        padding: 108px 0 56px;
+      }
+
+      .ai-banner,
+      .contact-box {
+        padding: 26px 20px;
+      }
+    }
+  </style>
 </head>
 <body>
+  <div class="bg-grid"></div>
+  <div class="bg-glow glow-1"></div>
+  <div class="bg-glow glow-2"></div>
 
-<!-- Floating Circles -->
-<div class="circle circle1"></div>
-<div class="circle circle2"></div>
-<div class="circle circle3"></div>
-<div class="circle circle4"></div>
-
-<!-- Navigation -->
-<nav class="navbar">
-  <!-- <div class="nav-logo">Sunil Seedarla</div> -->
-  <ul class="nav-links">
-    <li><a href="#home">Home</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-  <button class="mobile-menu-btn">
-    <i class="fas fa-bars"></i>
-  </button>
-</nav>
-
-<!-- Hero Section -->
-<section id="home" class="hero">
-  <div class="hero-content">
-    <h1>Sunil Seedarla | Senior QA Engineer</h1>
-    <div class="hero-tagline">Quality Assurance Specialist</div>
-    <p>QA Engineer with 6+ years of experience in testing web, mobile, and ERP applications. I focus on manual and automation testing, functional validation, analytics verification, and supporting smooth product rollouts.</p>
-    <div class="hero-buttons">
-      <a class="btn btn-primary" href="https://github.com/sseedarla/about/blob/main/SunilSeedarlaResume.pdf" download="SunilSeedarlaResume.pdf">
-        <i class="fas fa-download"></i>Download Resume
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="brand">
+        <span class="brand-mark">SS</span>
+        <span>Sunil Seedarla</span>
       </a>
-      <a class="btn btn-outline" href="#contact">
-        <i class="fas fa-envelope"></i>Contact Me
-      </a>
-    </div>
-  </div>
-</section>
 
-<!-- Highlights Section -->
-<div class="highlights">
-  <div class="highlight-card">
-    <div class="highlight-icon">
-      <i class="fas fa-calendar-alt"></i>
-    </div>
-    <div>12+ Years Experience</div>
-  </div>
-  <div class="highlight-card">
-    <div class="highlight-icon">
-      <i class="fas fa-mobile-alt"></i>
-    </div>
-    <div>Mobile & Web QA</div>
-  </div>
-  <div class="highlight-card">
-    <div class="highlight-icon">
-      <i class="fas fa-database"></i>
-    </div>
-    <div>ERP & Healthcare</div>
-  </div>
-  <div class="highlight-card">
-    <div class="highlight-icon">
-      <i class="fas fa-code-branch"></i>
-    </div>
-    <div>DevOps Enthusiast</div>
-  </div>
-</div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#ai-devops">AI-Native &amp; DevOps</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#cases">Case Studies</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
 
-<!-- Skills Section -->
-<section id="skills" class="section">
-  <div class="section-title">
-    <h2>Core Skills</h2>
-  </div>
-  
-  <div class="skills-container">
-    <div class="skill-category">
-      <h3>Testing Expertise</h3>
-      <ul class="skill-list">
-        <li><i class="fas fa-check"></i>Manual Testing (Web, Mobile, ERP)</li>
-        <li><i class="fas fa-check"></i>Regression, Sanity & Smoke Testing</li>
-        <li><i class="fas fa-check"></i>Mobile Testing: iOS & Android</li>
-        <li><i class="fas fa-check"></i>A/B Testing & Experiment Validation</li>
-      </ul>
+      <div class="nav-actions">
+        <span class="status-pill">
+          <span class="pulse-dot"></span>
+          Available • 15 Days Notice
+        </span>
+        <button class="bug-hunt-btn" id="bugHuntBtn" title="Run QA Bug Hunter Demo">
+          🐛 Hunt Bugs
+        </button>
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle color theme" title="Toggle Dark/Light Theme">
+          <i class="fas fa-sun"></i>
+        </button>
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
     </div>
-    
-    <div class="skill-category">
-      <h3>Automation & Tools</h3>
-      <ul class="skill-list">
-        <li><i class="fas fa-check"></i>Automation: Appium & Selenium</li>
-        <li><i class="fas fa-check"></i>API Testing: Postman & REST</li>
-        <li><i class="fas fa-check"></i>Performance Testing: JMeter</li>
-        <li><i class="fas fa-check"></i>Network Debugging: Charles Proxy</li>
-      </ul>
-    </div>
-    
-    <div class="skill-category">
-      <h3>Analytics & Platforms</h3>
-      <ul class="skill-list">
-        <li><i class="fas fa-check"></i>Event & Analytics Validation: Amplitude, Satsig</li>
-        <li><i class="fas fa-check"></i>Feature Flag Testing: LaunchDarkly</li>
-        <li><i class="fas fa-check"></i>Engagement Testing: Braze</li>
-        <li><i class="fas fa-check"></i>Defect Tracking: JIRA & Confluence</li>
-      </ul>
-    </div>
-    
-    <div class="skill-category">
-      <h3>Process & Methodology</h3>
-      <ul class="skill-list">
-        <li><i class="fas fa-check"></i>CI/CD: Jenkins, GitHub Actions, BrowserStack</li>
-        <li><i class="fas fa-check"></i>Agile/Scrum Practices</li>
-        <li><i class="fas fa-check"></i>Scrum Master Experience</li>
-        <li><i class="fas fa-check"></i>DevOps Practices</li>
-      </ul>
-    </div>
-  </div>
-</section>
+  </nav>
 
-<!-- Experience Section -->
-<section id="experience" class="section">
-  <div class="section-title">
-    <h2>Professional Experience</h2>
-  </div>
-  
-  <div class="timeline">
-    <div class="timeline-item">
-      <div class="timeline-content">
-        <h3>Life360 – Test Engineer</h3>
-        <span class="timeline-date">May 2022 – Present | Remote/Onsite</span>
-        <ul>
-          <li>Built and maintained Appium automation scripts for mobile apps.</li>
-          <li>Validated purchases & subscriptions using Apple Sandbox and Google Play Store.</li>
-          <li>Tested real-time location, alerts, messaging, and premium features.</li>
-          <li>Verified analytics data in Amplitude and Satsig; debugged APIs with Charles Proxy.</li>
+  <!-- Hero -->
+  <header id="home" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-identity">
+          <img
+            src="https://github.com/sseedarla.png"
+            alt="Sunil Seedarla"
+            class="hero-avatar"
+            onerror="this.style.display='none'"
+          />
+          <div class="hero-eyebrow mono">
+            <i class="fas fa-shield-halved"></i>
+            Hyderabad, India • Mobile, Web &amp; Healthcare ERP QA
+          </div>
+        </div>
+        <h1>
+          Engineering Quality from
+          <span class="gradient-text">Manual Precision</span>
+          to AI-Native Workflows.
+        </h1>
+        <p class="hero-role">Senior QA Engineer | Mobile, Web, Healthcare ERP/RCM &amp; Release Validation</p>
+        <p class="hero-desc">
+          6+ years in software QA across high-scale iOS/Android apps (Life360 &amp; Vida Health) and US healthcare ERP/EHR platforms, backed by 4+ years in US medical billing &amp; RCM operations. Now actively advancing into Playwright (TypeScript), prompt-driven QA agents, and DevOps deployment fundamentals.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#cases" class="btn btn-primary">
+            <i class="fas fa-layer-group"></i> View Impact &amp; Case Studies
+          </a>
+          <a href="https://github.com/sseedarla/about/blob/main/SunilSeedarlaResume.pdf" target="_blank" rel="noopener" class="btn btn-secondary">
+            <i class="fas fa-file-arrow-down"></i> Download Resume
+          </a>
+          <a href="#contact" class="btn btn-secondary">
+            <i class="fas fa-paper-plane"></i> Contact
+          </a>
+        </div>
+
+        <div class="hero-metrics">
+          <div class="metric-item">
+            <strong>6+ Yrs</strong>
+            <span>Software QA (Mobile/Web/ERP)</span>
+          </div>
+          <div class="metric-item">
+            <strong>4+ Yrs</strong>
+            <span>US Healthcare RCM &amp; EHR</span>
+          </div>
+          <div class="metric-item">
+            <strong>14+</strong>
+            <span>Real iOS &amp; Android Devices</span>
+          </div>
+          <div class="metric-item">
+            <strong>150+</strong>
+            <span>Core Scenarios Authored</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive QA Workbench Carousel -->
+      <aside class="qa-carousel" aria-label="Interactive QA Workbench">
+        <div class="carousel-top">
+          <span class="carousel-title mono">
+            <i class="fas fa-flask" style="color: var(--primary);"></i>
+            QA Interactive Workbench
+          </span>
+          <div class="carousel-controls">
+            <button class="c-ctrl-btn" id="prevSlide" title="Previous" aria-label="Previous slide"><i class="fas fa-chevron-left"></i></button>
+            <button class="c-ctrl-btn" id="toggleAuto" title="Pause/Play Carousel" aria-label="Toggle autoplay"><i class="fas fa-pause"></i></button>
+            <button class="c-ctrl-btn" id="nextSlide" title="Next" aria-label="Next slide"><i class="fas fa-chevron-right"></i></button>
+          </div>
+        </div>
+
+        <div class="carousel-pills">
+          <button class="c-pill active" data-slide="0">Jenkins CI</button>
+          <button class="c-pill" data-slide="1">Device &amp; ADB</button>
+          <button class="c-pill" data-slide="2">Charles Proxy</button>
+          <button class="c-pill" data-slide="3">EHR Migration</button>
+          <button class="c-pill" data-slide="4">Beta Rollout</button>
+        </div>
+
+        <!-- Slide 0: Jenkins & Automation Runner -->
+        <div class="c-slide active" data-index="0">
+          <div class="slide-head">
+            <strong>Jenkins • Automation Pipeline</strong>
+            <button class="sim-btn" id="runJenkinsBtn">▶ Trigger Build</button>
+          </div>
+          <div class="jenkins-stages" id="jenkinsStages">
+            <div class="j-stage done">Checkout</div>
+            <div class="j-stage done">Build App</div>
+            <div class="j-stage done">Appium / PW</div>
+            <div class="j-stage done">Passed</div>
+          </div>
+          <div class="console-log" id="jenkinsLog">
+            <div>[Jenkins] #418 Suite: Life360 + Vida Health</div>
+            <div>[SauceLabs] 14 real iOS &amp; Android devices ready</div>
+            <div style="color:#34d399;">[PASS] 142/142 scenarios • 0 blockers • Bug #204 verified</div>
+          </div>
+        </div>
+
+        <!-- Slide 1: Mobile Device + ADB Logs -->
+        <div class="c-slide" data-index="1">
+          <div class="slide-head">
+            <strong>Real-Device Screen &amp; ADB Logcat</strong>
+            <span class="mono" style="font-size:0.72rem; color:var(--primary);">Tap action →</span>
+          </div>
+          <div class="mobile-lab-grid">
+            <div class="phone-mock">
+              <div class="phone-notch"></div>
+              <button class="phone-action active" data-log="D/Life360: GPS location ping 200 OK (18ms)">📍 Location Alert</button>
+              <button class="phone-action" data-log="I/Billing: Apple Sandbox IAP receipt verified">💳 IAP Sandbox</button>
+              <button class="phone-action" data-log="W/Network: Offline -> 4G switch recovered">📶 Offline Switch</button>
+            </div>
+            <div class="console-log" id="adbLog">
+              <div>$ adb logcat -v time | grep QA_TRACE</div>
+              <div style="color:#34d399;">D/Life360: GPS location ping 200 OK (18ms)</div>
+              <div>I/VidaHealth: Session token refreshed</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2: Charles Proxy & Bug Fix -->
+        <div class="c-slide" data-index="2">
+          <div class="slide-head">
+            <strong>Charles Proxy • API &amp; Bug Triage</strong>
+            <button class="sim-btn" id="fixBugBtn">✓ Verify Fix</button>
+          </div>
+          <div class="proxy-list">
+            <div class="proxy-row">
+              <span>GET /v2/eligibility</span>
+              <span class="status-pill-sm st-ok">200 OK</span>
+            </div>
+            <div class="proxy-row" id="bugProxyRow">
+              <span>POST /v1/claims/sync</span>
+              <span class="status-pill-sm st-err" id="bugStatusPill">500 BUG #312</span>
+            </div>
+            <div class="proxy-row">
+              <span>GET /v3/safety/alerts</span>
+              <span class="status-pill-sm st-ok">200 OK</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 3: EHR/ERP Data Migration -->
+        <div class="c-slide" data-index="3">
+          <div class="slide-head">
+            <strong>Healthcare Office Data Migration</strong>
+            <button class="sim-btn" id="migBtn">↻ Reconcile</button>
+          </div>
+          <div class="mig-flow">
+            <div class="mig-node">
+              <strong>Legacy Office</strong>
+              <div style="color:var(--text-muted); font-size:0.72rem;">Aprima / Old EHR</div>
+            </div>
+            <div class="mig-pipe">
+              <span class="mig-dot"></span><span class="mig-dot"></span><span class="mig-dot"></span>
+            </div>
+            <div class="mig-node">
+              <strong>New Platform</strong>
+              <div style="color:var(--text-muted); font-size:0.72rem;">Athena / HealthFusion</div>
+            </div>
+          </div>
+          <div class="console-log" id="migLog">
+            <div>Patients • Eligibility • Claims • AR Balances</div>
+            <div style="color:#34d399;">[Reconciled] 100% records matched post-migration</div>
+          </div>
+        </div>
+
+        <!-- Slide 4: TestFlight & Play Beta -->
+        <div class="c-slide" data-index="4">
+          <div class="slide-head">
+            <strong>TestFlight &amp; Play Beta Rollout</strong>
+            <button class="sim-btn" id="rolloutBtn">🚀 Rollout 100%</button>
+          </div>
+          <div class="beta-cards">
+            <div class="beta-row">
+              <div class="beta-row-top">
+                <span><i class="fab fa-apple"></i> Life360 iOS • TestFlight</span>
+                <span class="mono" id="iosPct" style="color:var(--accent);">100%</span>
+              </div>
+              <div class="rollout-track"><div class="rollout-fill" id="iosBar" style="width:100%;"></div></div>
+            </div>
+            <div class="beta-row">
+              <div class="beta-row-top">
+                <span><i class="fab fa-android"></i> Vida Health • Play Beta</span>
+                <span class="mono" id="andPct" style="color:var(--primary);">50%</span>
+              </div>
+              <div class="rollout-track"><div class="rollout-fill" id="andBar" style="width:50%;"></div></div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <!-- AI-Native QA & DevOps -->
+  <section id="ai-devops">
+    <div class="container">
+      <div class="ai-banner">
+        <div class="section-head" style="margin-bottom: 12px;">
+          <span class="section-kicker">Future-Ready QA</span>
+          <h2>From Manual Precision to AI-Native QA &amp; Agent Ops</h2>
+          <p>
+            Modern QA isn't just pushing brittle scripts—it's combining human domain judgment with prompt-driven testing, autonomous QA agents, and the DevOps foundations needed to run them.
+          </p>
+        </div>
+
+        <div class="evolution-bar">
+          <div class="evo-step">
+            <span class="evo-badge badge-prod"><i class="fas fa-check-circle"></i> 6+ Yrs Production</span>
+            <h3>1. Exploratory &amp; System Rigor</h3>
+            <p>Anticipating failure conditions like an end user and isolating root causes via logs, Charles Proxy, and analytics.</p>
+            <ul class="evo-list">
+              <li><i class="fas fa-check"></i> Boundary, equivalence &amp; risk-based design</li>
+              <li><i class="fas fa-check"></i> Real-time Jenkins &amp; Sauce Labs execution</li>
+              <li><i class="fas fa-check"></i> Healthcare &amp; subscription edge cases</li>
+            </ul>
+          </div>
+
+          <div class="evo-step">
+            <span class="evo-badge badge-active"><i class="fas fa-bolt"></i> Active Focus</span>
+            <h3>2. Prompt-Driven &amp; Agentic QA</h3>
+            <p>Leveraging LLMs and building specialized testing agents to accelerate test coverage, triage, and Playwright authoring.</p>
+            <ul class="evo-list">
+              <li><i class="fas fa-check"></i> Structured prompting for PRD-to-test-matrix</li>
+              <li><i class="fas fa-check"></i> Building &amp; orchestrating QA agents</li>
+              <li><i class="fas fa-check"></i> Playwright + TypeScript test generation</li>
+            </ul>
+          </div>
+
+          <div class="evo-step">
+            <span class="evo-badge badge-lab"><i class="fas fa-cloud"></i> Personal DevOps Lab</span>
+            <h3>3. DevOps for Agent Deployments</h3>
+            <p>Building personal cloud &amp; CI/CD skills on top of real-time Jenkins experience to host and manage QA agents.</p>
+            <ul class="evo-list">
+              <li><i class="fas fa-check"></i> CI/CD pipelines (Jenkins, GitHub Actions)</li>
+              <li><i class="fas fa-check"></i> Managing agent deployments &amp; environments</li>
+              <li><i class="fas fa-check"></i> Cloud &amp; containerization fundamentals (learning)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filterable Toolkit -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">Technical Toolkit</span>
+        <h2>Verified Tools &amp; Evolving Stack</h2>
+        <p>Filter by domain to inspect production-tested tools alongside active automation and AI/DevOps learning.</p>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">All Skills</button>
+        <button class="filter-btn" data-filter="mobile">Mobile &amp; Debug</button>
+        <button class="filter-btn" data-filter="automation">Web &amp; Automation</button>
+        <button class="filter-btn" data-filter="healthcare">Healthcare ERP/RCM</button>
+        <button class="filter-btn" data-filter="analytics">Analytics &amp; CI/CD</button>
+        <button class="filter-btn" data-filter="ainative">AI-Native &amp; DevOps</button>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-box" data-cat="mobile">
+          <div class="skill-box-top"><h4>iOS &amp; Android Real-Device QA</h4><span class="level-pill pro">Production</span></div>
+          <p>14+ devices across OS versions, permissions, background services, and network switching.</p>
+        </div>
+        <div class="skill-box" data-cat="mobile">
+          <div class="skill-box-top"><h4>ADB, Logcat &amp; Charles Proxy</h4><span class="level-pill pro">Production</span></div>
+          <p>Device-level log inspection, HTTP/HTTPS traffic debugging, and API failure isolation.</p>
+        </div>
+        <div class="skill-box" data-cat="mobile">
+          <div class="skill-box-top"><h4>In-App Purchases &amp; Beta</h4><span class="level-pill pro">Production</span></div>
+          <p>Apple Sandbox, Google Play Billing, TestFlight, and Google Play Beta release validation.</p>
+        </div>
+        <div class="skill-box" data-cat="automation">
+          <div class="skill-box-top"><h4>Playwright + TypeScript</h4><span class="level-pill focus">Primary Focus</span></div>
+          <p>Actively developing modern end-to-end web automation and AI-assisted test suites.</p>
+        </div>
+        <div class="skill-box" data-cat="automation">
+          <div class="skill-box-top"><h4>Appium &amp; Selenium (Java)</h4><span class="level-pill pro">Production</span></div>
+          <p>Maintaining and writing regression scripts with TestNG for mobile and web flows.</p>
+        </div>
+        <div class="skill-box" data-cat="automation">
+          <div class="skill-box-top"><h4>Postman &amp; REST APIs</h4><span class="level-pill pro">Production</span></div>
+          <p>Request/response schema validation, backend verification, and JMeter basics.</p>
+        </div>
+        <div class="skill-box" data-cat="healthcare">
+          <div class="skill-box-top"><h4>EHR/ERP Platforms</h4><span class="level-pill pro">Production</span></div>
+          <p>Aprima, Athenahealth, HealthFusion, and custom US healthcare provider software.</p>
+        </div>
+        <div class="skill-box" data-cat="healthcare">
+          <div class="skill-box-top"><h4>RCM, Billing &amp; Migrations</h4><span class="level-pill pro">Production</span></div>
+          <p>Patient registration, eligibility, claims, AR, and old-to-new office data migration QA.</p>
+        </div>
+        <div class="skill-box" data-cat="analytics">
+          <div class="skill-box-top"><h4>Amplitude, Statsig &amp; Braze</h4><span class="level-pill pro">Production</span></div>
+          <p>Event tracking accuracy, experiment validation, and customer engagement flows.</p>
+        </div>
+        <div class="skill-box" data-cat="analytics">
+          <div class="skill-box-top"><h4>LaunchDarkly &amp; Firebase</h4><span class="level-pill pro">Production</span></div>
+          <p>Feature flag rollout verification, staged releases, and telemetry checks.</p>
+        </div>
+        <div class="skill-box" data-cat="analytics">
+          <div class="skill-box-top"><h4>Jenkins, Sauce Labs &amp; TestRail</h4><span class="level-pill pro">Production</span></div>
+          <p>Real-time CI test execution, Jira defect lifecycle, Confluence, and release readiness.</p>
+        </div>
+        <div class="skill-box" data-cat="ainative">
+          <div class="skill-box-top"><h4>AI-Native QA &amp; Agents</h4><span class="level-pill learn">Building / R&amp;D</span></div>
+          <p>Prompt engineering for test design, working with &amp; building QA agents, and cloud DevOps basics.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">Experience</span>
+        <h2>Career Progression</h2>
+        <p>From US healthcare operations and EHR/ERP migrations to global mobile release engineering.</p>
+      </div>
+
+      <div class="exp-stack">
+        <article class="exp-card">
+          <div class="exp-meta">
+            <h3>Sr Software Test Engineer L2</h3>
+            <span class="exp-company">Clients: Life360 &amp; Vida Health</span>
+            <span class="exp-date">Apr 2022 – Sep 2025</span>
+            <p class="exp-domain">Remote, India • Consumer Safety &amp; Digital Health (iOS &amp; Android)</p>
+          </div>
+          <ul class="exp-bullets">
+            <li><strong>Comprehensive Coverage:</strong> Authored and executed 150+ test scenarios in TestRail across location tracking, safety alerts, messaging, accounts, and subscriptions.</li>
+            <li><strong>Real-Device &amp; Network Validation:</strong> Tested across 14+ Android and iOS devices under poor connectivity, offline transitions, and network switching; led beta testing via TestFlight and Google Play Beta.</li>
+            <li><strong>Monetization &amp; Telemetry:</strong> Validated in-app purchases and renewals via Apple Sandbox and Google Play; verified events in Amplitude and Statsig, engagement in Braze, and rollouts in LaunchDarkly.</li>
+            <li><strong>Deep Debugging &amp; Automation:</strong> Isolated root causes using Charles Proxy, ADB, Android Logcat, and Postman; maintained Appium (Java) regression scripts executed via Jenkins and Sauce Labs.</li>
+          </ul>
+        </article>
+
+        <article class="exp-card">
+          <div class="exp-meta">
+            <h3>Software Test Engineer L1 &amp; Scrum Master</h3>
+            <span class="exp-company">TechO2</span>
+            <span class="exp-date">Jun 2019 – Mar 2022</span>
+            <p class="exp-domain">Hyderabad, India • Healthcare ERP/EHR, LMS &amp; Web Platforms</p>
+          </div>
+          <ul class="exp-bullets">
+            <li><strong>Healthcare ERP/EHR Testing:</strong> Performed end-to-end manual and UAT testing of Aprima, Athena, HealthFusion, and custom US healthcare software covering registration, scheduling, billing, and claims.</li>
+            <li><strong>Platform &amp; LMS Delivery:</strong> Validated REEL LMS web/mobile apps, e-commerce payments, and an online medical college mock examination platform across browsers and devices.</li>
+            <li><strong>Automation Impact:</strong> Built Selenium (Java) regression scripts for critical flows, reducing regression cycle time.</li>
+            <li><strong>Agile Leadership:</strong> Served as Scrum Master facilitating sprint ceremonies and collaborating directly with the client CTO and developers on requirements and release notes.</li>
+          </ul>
+        </article>
+
+        <article class="exp-card">
+          <div class="exp-meta">
+            <h3>Senior Associate / Team Leader – Healthcare Ops</h3>
+            <span class="exp-company">JSD Medical Business Management Services</span>
+            <span class="exp-date">Jul 2015 – Sep 2019</span>
+            <p class="exp-domain">India • US Healthcare RCM &amp; Practice Migrations</p>
+          </div>
+          <ul class="exp-bullets">
+            <li><strong>US Healthcare Workflows:</strong> Managed end-to-end US outpatient medical and dental practice operations including patient registration, scheduling, billing, and accounts receivable (AR).</li>
+            <li><strong>EHR/ERP &amp; Office Migrations:</strong> Worked directly inside Aprima, Athenahealth, HealthFusion, and custom systems, supporting old-to-new office data workflows and platform integrations.</li>
+            <li><strong>Revenue Cycle Management (RCM):</strong> Executed insurance eligibility &amp; benefits verification, claims processing, and payment reconciliation—building deep domain intuition for healthcare QA.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Case Studies -->
+  <section id="cases">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">Selected Impact</span>
+        <h2>How I Drive Quality</h2>
+        <p>Representative problem-solving across mobile releases, healthcare integrations, and team velocity.</p>
+      </div>
+
+      <div class="cases-grid">
+        <div class="case-card">
+          <div>
+            <span class="case-type">MOBILE &amp; HEALTHCARE QA • LIFE360 &amp; VIDA HEALTH</span>
+            <h3>High-Confidence Global Mobile Releases</h3>
+            <p>Combined 14+ real-device testing, Charles Proxy API inspection, LaunchDarkly flag checks, and Amplitude/Statsig event verification to catch high-severity edge cases before production.</p>
+          </div>
+          <div class="case-outcome">Outcome: Reduced post-release defects &amp; supported a 5-month idea-to-rollout product improvement.</div>
+        </div>
+
+        <div class="case-card">
+          <div>
+            <span class="case-type">HEALTHCARE ERP &amp; RCM • TECHO2 / JSD</span>
+            <h3>EHR/ERP Data Migration &amp; Billing Integrity</h3>
+            <p>Applied 4+ years of US RCM and medical billing expertise to validate patient registration, claims, eligibility, and legacy-to-new office data integrations across Aprima, Athena, and HealthFusion.</p>
+          </div>
+          <div class="case-outcome">Outcome: Early detection of critical workflow defects &amp; strong client trust during UAT.</div>
+        </div>
+
+        <div class="case-card">
+          <div>
+            <span class="case-type">AUTOMATION &amp; AGILE • TECHO2</span>
+            <h3>Regression Acceleration &amp; CTO Alignment</h3>
+            <p>Introduced Selenium automation for repetitive critical user journeys while facilitating Scrum ceremonies and requirement refinement directly with engineering and the client CTO.</p>
+          </div>
+          <div class="case-outcome">Outcome: Shortened regression cycles and enabled predictable, on-time sprint releases.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Strengths & Education -->
+  <section id="about">
+    <div class="container two-col">
+      <div class="info-card">
+        <span class="section-kicker">QA Mindset</span>
+        <h3>Core Engineering Strengths</h3>
+        <ul class="exp-bullets">
+          <li><strong>Shift-Left Questioning:</strong> Challenges ambiguous requirements early and anticipates real-world end-user failure conditions before code ships.</li>
+          <li><strong>Root-Cause Discipline:</strong> Never stops at UI symptoms—digs into device logs, Charles Proxy network traffic, API payloads, and analytics events.</li>
+          <li><strong>Cross-Functional Clarity:</strong> Bridges engineering, product, design, and executive stakeholders with reproducible evidence and clear release risk summaries.</li>
+        </ul>
+      </div>
+
+      <div class="info-card">
+        <span class="section-kicker">Credentials &amp; Status</span>
+        <h3>Education &amp; Availability</h3>
+        <ul class="exp-bullets">
+          <li><strong>Bachelor of Commerce (B.Com):</strong> GITAM University (2016 – 2019).</li>
+          <li><strong>Location:</strong> Hyderabad, Telangana, India (Open to Remote / Hybrid / Onsite).</li>
+          <li><strong>Availability:</strong> Currently available • Joining within 15 days.</li>
+          <li><strong>Target Roles:</strong> Senior QA Engineer, Mobile/Web QA Lead, Healthcare ERP QA, AI-Native QA Engineer.</li>
         </ul>
       </div>
     </div>
-    
-    <div class="timeline-item">
-      <div class="timeline-content">
-        <h3>TechO2 – Test Engineer / Scrum Master</h3>
-        <span class="timeline-date">June 2019 – April 2022 | Hyderabad, India</span>
-        <ul>
-          <li>Performed manual testing for LMS workflows including courses, payments, notifications.</li>
-          <li>Developed Selenium automation for regression testing.</li>
-          <li>Conducted cross-browser/device testing to ensure consistent user experience.</li>
-          <li>Facilitated Agile ceremonies as Scrum Master.</li>
-        </ul>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-box">
+        <span class="section-kicker">Get In Touch</span>
+        <h2>Let’s Build Reliable, AI-Ready Software</h2>
+        <p>Looking for a Senior QA Engineer who understands mobile scale, US healthcare ERP/RCM complexity, and modern AI-native testing workflows? Let’s connect.</p>
+
+        <div class="contact-actions">
+          <a href="mailto:sunilseedarla@gmail.com" class="btn btn-primary">
+            <i class="fas fa-envelope"></i> sunilseedarla@gmail.com
+          </a>
+          <a href="tel:+917702461216" class="btn btn-secondary">
+            <i class="fas fa-phone"></i> +91 77024 61216
+          </a>
+          <a href="https://www.linkedin.com/in/sunilsunils/" target="_blank" rel="noopener" class="btn btn-secondary">
+            <i class="fab fa-linkedin"></i> LinkedIn
+          </a>
+          <a href="https://github.com/sseedarla/about/blob/main/README.md" target="_blank" rel="noopener" class="btn btn-secondary">
+            <i class="fab fa-github"></i> GitHub
+          </a>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- About Section -->
-<section id="about" class="section">
-  <div class="section-title">
-    <h2>About Me</h2>
-  </div>
-  
-  <div class="about-content">
-    <div class="about-text">
-      <p>Hi, I am Sunil, based in Hyderabad, with over 12 years of professional experience. I started my career in ERP healthcare applications and later transitioned into QA, focusing on mobile and web application testing. Over the past 6 years, I have developed strong expertise in both manual and automation testing.</p>
+  <div class="qa-overlay" id="qaOverlay" aria-hidden="true">
+    <svg class="bug-sprite" id="bugSprite" viewBox="0 0 32 32" fill="none">
+      <ellipse cx="16" cy="17" rx="7" ry="9" fill="#ef4444"/>
+      <circle cx="22" cy="17" r="4" fill="#991b1b"/>
+      <path d="M12 9L8 5M16 8L16 3M20 9L24 5M12 25L8 29M16 26L16 31M20 25L24 29" stroke="#fca5a5" stroke-width="2" stroke-linecap="round"/>
+      <path d="M25 14L29 11M25 20L29 23" stroke="#fca5a5" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <div class="ai-qa-bot" id="pacmanBot">
+      <svg viewBox="0 0 40 40" fill="none">
+        <line x1="20" y1="3" x2="20" y2="9" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="20" cy="3" r="2.5" fill="#10b981"/>
+        <rect x="7" y="9" width="26" height="22" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+        <rect x="11" y="14" width="18" height="8" rx="4" fill="#0f172a"/>
+        <circle cx="16" cy="18" r="2.2" fill="#38bdf8"/>
+        <circle cx="24" cy="18" r="2.2" fill="#38bdf8"/>
+        <path d="M15 26H25" stroke="#10b981" stroke-width="2" stroke-linecap="round"/>
+      </svg>
     </div>
-    
-    <div class="about-text">
-      <p>Alongside QA, I have a strong interest in DevOps and have been learning it actively for the past five months. Exploring new technologies excites me, and I enjoy understanding how they work, their use cases, and applying them in real-world scenarios. I am committed to continuous learning and expanding my expertise while delivering high-quality software.</p>
-    </div>
+    <div class="qa-burst" id="qaBurst"></div>
   </div>
-</section>
+  <div class="qa-toast" id="qaToast">✓ Bug eliminated &amp; UI auto-fixed by AI QA Bot</div>
 
-<!-- Contact Section -->
-<section id="contact" class="contact-section">
-  <div class="contact-container">
-    <h2>Get In Touch</h2>
-    <p>Feel free to reach out for collaborations or just a friendly hello</p>
-    
-    <div class="contact-links">
-      <a href="mailto:sunilseedarla@gmail.com" class="contact-link">
-        <i class="fas fa-envelope"></i>Email
-      </a>
-      <a href="https://www.linkedin.com/in/sunilseedarla/" class="contact-link">
-        <i class="fab fa-linkedin"></i>LinkedIn
-      </a>
-      <a href="https://github.com/sseedarla/about/blob/main/README.md" class="contact-link">
-        <i class="fab fa-github"></i>GitHub
-      </a>
-      <a href="#" class="contact-link">
-        <i class="fab fa-twitter"></i>Twitter
-      </a>
+  <footer>
+    <div class="container">
+      <p>© 2026 Sunil Seedarla • Senior QA Engineer • Built for Mobile, Web, Healthcare ERP &amp; AI-Native Quality</p>
     </div>
-  </div>
-</section>
+  </footer>
 
-<!-- Footer -->
-<footer>
-  <p>© 2025 Sunil Seedarla | Senior QA Engineer | <a href="mailto:sunilseedarla@gmail.com">Contact Me</a></p>
-</footer>
+  <script>
+    // Theme toggle with persistence
+    const themeToggle = document.getElementById('themeToggle');
+    const htmlEl = document.documentElement;
+    const savedTheme = localStorage.getItem('portfolio-theme') || 'dark';
+    htmlEl.setAttribute('data-theme', savedTheme);
+    updateThemeIcon(savedTheme);
 
-<script>
-  // Navigation functionality
-  const navbar = document.querySelector('.navbar');
-  const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
-  const navLinks = document.querySelector('.nav-links');
-  
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 100) {
-      navbar.classList.add('scrolled');
-    } else {
-      navbar.classList.remove('scrolled');
+    themeToggle.addEventListener('click', () => {
+      const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      htmlEl.setAttribute('data-theme', next);
+      localStorage.setItem('portfolio-theme', next);
+      updateThemeIcon(next);
+    });
+
+    function updateThemeIcon(theme) {
+      themeToggle.innerHTML = theme === 'dark'
+        ? '<i class="fas fa-sun"></i>'
+        : '<i class="fas fa-moon"></i>';
     }
-  });
-  
-  mobileMenuBtn.addEventListener('click', () => {
-    navLinks.classList.toggle('active');
-  });
-  
-  // Close mobile menu when clicking on a link
-  document.querySelectorAll('.nav-links a').forEach(link => {
-    link.addEventListener('click', () => {
-      navLinks.classList.remove('active');
-    });
-  });
-  
-  // Scroll animation for elements
-  const scrollElements = document.querySelectorAll('.highlights, .about-content, .timeline-item');
-  
-  const elementInView = (el, dividend = 1) => {
-    const elementTop = el.getBoundingClientRect().top;
-    return (
-      elementTop <= (window.innerHeight || document.documentElement.clientHeight) / dividend
-    );
-  };
-  
-  const displayScrollElement = (element) => {
-    element.classList.add('show');
-  };
-  
-  const handleScrollAnimation = () => {
-    scrollElements.forEach((el) => {
-      if (elementInView(el, 1.25)) {
-        displayScrollElement(el);
-      }
-    });
-  };
-  
-  window.addEventListener('scroll', handleScrollAnimation);
-  window.addEventListener('load', handleScrollAnimation);
-  
-  // Smooth scrolling for navigation links
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function(e) {
-      e.preventDefault();
-      
-      const targetId = this.getAttribute('href');
-      if (targetId === '#') return;
-      
-      const targetElement = document.querySelector(targetId);
-      if (targetElement) {
-        window.scrollTo({
-          top: targetElement.offsetTop - 80,
-          behavior: 'smooth'
-        });
-      }
-    });
-  });
-  
-  // Mouse movement for floating circles
-  const circles = document.querySelectorAll('.circle');
-  document.addEventListener('mousemove', (e) => {
-    const x = e.clientX / window.innerWidth;
-    const y = e.clientY / window.innerHeight;
-    circles.forEach((circle, index) => {
-      const offset = (index + 1) * 10;
-      circle.style.transform = `translate(${x * offset}px, ${y * offset}px) rotate(${x * offset * 2}deg)`;
-    });
-  });
-</script>
 
+    // Mobile nav toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const navLinks = document.getElementById('navLinks');
+    mobileMenuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    // Telemetry tabs & interactive Run Check replay
+    // Interactive QA Workbench Carousel
+    const slides = document.querySelectorAll('.c-slide');
+    const pills = document.querySelectorAll('.c-pill');
+    let currentSlide = 0;
+    let autoPlay = true;
+    let carouselTimer = null;
+
+    function showSlide(index) {
+      currentSlide = (index + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('active', i === currentSlide));
+      pills.forEach((p, i) => p.classList.toggle('active', i === currentSlide));
+    }
+
+    function startCarousel() {
+      stopCarousel();
+      if (autoPlay) {
+        carouselTimer = setInterval(() => showSlide(currentSlide + 1), 5000);
+      }
+    }
+
+    function stopCarousel() {
+      if (carouselTimer) clearInterval(carouselTimer);
+    }
+
+    pills.forEach(p => {
+      p.addEventListener('click', () => {
+        showSlide(Number(p.dataset.slide));
+        startCarousel();
+      });
+    });
+
+    document.getElementById('prevSlide')?.addEventListener('click', () => { showSlide(currentSlide - 1); startCarousel(); });
+    document.getElementById('nextSlide')?.addEventListener('click', () => { showSlide(currentSlide + 1); startCarousel(); });
+
+    const toggleAutoBtn = document.getElementById('toggleAuto');
+    toggleAutoBtn?.addEventListener('click', () => {
+      autoPlay = !autoPlay;
+      toggleAutoBtn.innerHTML = autoPlay ? '<i class="fas fa-pause"></i>' : '<i class="fas fa-play"></i>';
+      autoPlay ? startCarousel() : stopCarousel();
+    });
+
+    startCarousel();
+
+    // Slide 0: Jenkins build simulator
+    document.getElementById('runJenkinsBtn')?.addEventListener('click', () => {
+      const stages = document.querySelectorAll('#jenkinsStages .j-stage');
+      const log = document.getElementById('jenkinsLog');
+      stages.forEach(s => s.className = 'j-stage');
+      log.innerHTML = '<div>[Jenkins] Triggering #419 regression run...</div>';
+      stages.forEach((stage, i) => {
+        setTimeout(() => {
+          stage.className = 'j-stage running';
+          if (i > 0) stages[i - 1].className = 'j-stage done';
+          if (i === stages.length - 1) {
+            setTimeout(() => {
+              stage.className = 'j-stage done';
+              log.innerHTML += '<div style="color:#34d399;">[PASS] Build #419 green • 142/142 tests passed</div>';
+            }, 350);
+          }
+        }, i * 320);
+      });
+    });
+
+    // Slide 1: Mobile device click -> ADB logcat
+    document.querySelectorAll('.phone-action').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.phone-action').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const adbLog = document.getElementById('adbLog');
+        const entry = document.createElement('div');
+        entry.style.color = '#38bdf8';
+        entry.textContent = btn.dataset.log;
+        adbLog.appendChild(entry);
+        adbLog.scrollTop = adbLog.scrollHeight;
+      });
+    });
+
+    // Slide 2: Charles Proxy verify bug fix
+    document.getElementById('fixBugBtn')?.addEventListener('click', () => {
+      const pill = document.getElementById('bugStatusPill');
+      if (!pill) return;
+      const isErr = pill.classList.contains('st-err');
+      pill.className = isErr ? 'status-pill-sm st-ok' : 'status-pill-sm st-err';
+      pill.textContent = isErr ? '200 FIXED' : '500 BUG #312';
+    });
+
+    // Slide 3: EHR migration reconcile
+    document.getElementById('migBtn')?.addEventListener('click', () => {
+      const migLog = document.getElementById('migLog');
+      migLog.innerHTML = '<div>Validating old-to-new office schema...</div>';
+      setTimeout(() => {
+        migLog.innerHTML += '<div style="color:#34d399;">[Reconciled] Patients, Eligibility &amp; Claims 100% matched</div>';
+      }, 450);
+    });
+
+    // Slide 4: Beta staged rollout
+    document.getElementById('rolloutBtn')?.addEventListener('click', () => {
+      const andPct = document.getElementById('andPct');
+      const andBar = document.getElementById('andBar');
+      const next = andPct.textContent === '100%' ? '50%' : '100%';
+      andPct.textContent = next;
+      andBar.style.width = next;
+    });
+
+    // Skill category filter
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('.skill-box').forEach(box => {
+          box.classList.toggle('hidden', filter !== 'all' && box.dataset.cat !== filter);
+        });
+      });
+    });
+
+    // Scroll reveal animation for roadmap & cards
+    const revealTargets = document.querySelectorAll('.pillar-card, .evo-step, .exp-card, .case-card, .info-card');
+    revealTargets.forEach((el, idx) => {
+      el.classList.add('reveal');
+      el.style.transitionDelay = `${(idx % 3) * 0.08}s`;
+    });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealTargets.forEach(el => revealObserver.observe(el));
+
+    // Opt-in Pac-Man QA Bug Hunter Demo (Smooth RAF Physics)
+    const bugHuntBtn = document.getElementById('bugHuntBtn');
+    const qaOverlay = document.getElementById('qaOverlay');
+    const bugSprite = document.getElementById('bugSprite');
+    const pacmanBot = document.getElementById('pacmanBot');
+    const qaBurst = document.getElementById('qaBurst');
+    const qaToast = document.getElementById('qaToast');
+    let hunting = false;
+
+    bugHuntBtn?.addEventListener('click', () => {
+      if (hunting) return;
+      const candidates = Array.from(document.querySelectorAll('.qa-carousel, .evo-step, .skill-box:not(.hidden), .exp-card, .case-card'))
+        .filter(el => {
+          const r = el.getBoundingClientRect();
+          return r.bottom > 80 && r.top < window.innerHeight - 40;
+        });
+      const targets = (candidates.length ? candidates : Array.from(document.querySelectorAll('.qa-carousel, .evo-step'))).slice(0, 4);
+      if (!targets.length) return;
+
+      hunting = true;
+      bugHuntBtn.textContent = '🤖 Hunting...';
+      qaOverlay.classList.add('active');
+      bugSprite.style.opacity = '1';
+      pacmanBot.style.opacity = '1';
+      qaBurst.classList.remove('pop');
+
+      const points = [{ el: null, x: 40, y: 110 }];
+      targets.forEach(el => {
+        const r = el.getBoundingClientRect();
+        points.push({ el, x: r.left + r.width * 0.5, y: r.top + Math.min(r.height * 0.45, 80) });
+      });
+
+      const totalDuration = 3400;
+      const lagMs = 520;
+      const start = performance.now();
+      const brokenSet = new Set();
+      const fixedSet = new Set();
+
+      function samplePath(tNorm) {
+        const scaled = Math.min(Math.max(tNorm, 0), 1) * (points.length - 1);
+        const idx = Math.min(Math.floor(scaled), points.length - 2);
+        const localT = scaled - idx;
+        const p0 = points[idx];
+        const p1 = points[idx + 1];
+        const dx = p1.x - p0.x;
+        const dy = p1.y - p0.y;
+        const arc = Math.sin(localT * Math.PI) * 28;
+        return {
+          x: p0.x + dx * localT,
+          y: p0.y + dy * localT - arc,
+          angle: Math.atan2(dy, dx) * (180 / Math.PI),
+          reachedIdx: localT > 0.85 ? idx + 1 : -1
+        };
+      }
+
+      function step(now) {
+        const elapsed = now - start;
+        const bugPos = samplePath(elapsed / totalDuration);
+        const pacPos = samplePath((elapsed - lagMs) / totalDuration);
+
+        bugSprite.style.left = `${bugPos.x}px`;
+        bugSprite.style.top = `${bugPos.y}px`;
+        bugSprite.style.transform = `rotate(${bugPos.angle}deg)`;
+
+        if (bugPos.reachedIdx > 0 && !brokenSet.has(bugPos.reachedIdx)) {
+          brokenSet.add(bugPos.reachedIdx);
+          points[bugPos.reachedIdx].el?.classList.add('bug-glitch');
+        }
+
+        pacmanBot.style.left = `${pacPos.x}px`;
+        pacmanBot.style.top = `${pacPos.y}px`;
+        const lean = Math.max(-14, Math.min(14, pacPos.angle * 0.15));
+        pacmanBot.style.transform = `rotate(${lean}deg)`;
+
+        if (pacPos.reachedIdx > 0 && !fixedSet.has(pacPos.reachedIdx)) {
+          fixedSet.add(pacPos.reachedIdx);
+          const el = points[pacPos.reachedIdx].el;
+          if (el) {
+            el.classList.remove('bug-glitch');
+            el.classList.add('bug-fixed-flash');
+            setTimeout(() => el.classList.remove('bug-fixed-flash'), 450);
+          }
+        }
+
+        if (elapsed < totalDuration + lagMs) {
+          requestAnimationFrame(step);
+        } else {
+          // Chomp burst at final position
+          const last = points[points.length - 1];
+          bugSprite.style.opacity = '0';
+          qaBurst.style.left = `${last.x}px`;
+          qaBurst.style.top = `${last.y}px`;
+          qaBurst.classList.add('pop');
+          setTimeout(() => {
+            qaOverlay.classList.remove('active');
+            bugHuntBtn.textContent = '🐛 Hunt Bugs';
+            hunting = false;
+            qaToast.classList.add('show');
+            setTimeout(() => qaToast.classList.remove('show'), 2600);
+          }, 500);
+        }
+      }
+
+      requestAnimationFrame(step);
+    });
+  </script>
 </body>
 </html>
